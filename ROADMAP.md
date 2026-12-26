@@ -16,6 +16,28 @@ Work in small, observable steps. Keep personal learning plans under `knowledge/`
 
 - 2026-12-26 — Added [skill-baseline](.agents/skills/skill-baseline/SKILL.md) for on-demand usage, effort and verified pass rates. Codex discovered eight skills. [Synthetic checks](docs/evaluation.md#skill-baseline) passed. Live observations are still needed for a representative comparison.
 
+## AI Engineering Workspace
+
+Approved scope on 2026-12-26. Follow phases in order. Task IDs refer to the local backlog and completed records. Keep the personal MVP available throughout the migration.
+
+Track progress against the 36 parent tasks. Run T037–T054 with their linked parents in the relevant phase. Check both task files for child records before closing a parent. A completed subtask alone does not establish that the parent meets its exit criteria.
+
+Scan user and project skill directories and local AI clients read-only before testing. Treat discovery and successful invocation as separate results. Start with one usable client. Add another only for a specific comparison. Record deferred checks and their reasons, keep deferred tasks open and revisit after a rescan. Missing clients do not block independent work or count as passes or failures. Never install a missing client as part of discovery.
+
+PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection secrets outside project files. Core workflows must work without a database connection. Report missing connections explicitly when tracking is requested.
+
+| Phase | Task IDs | Exit check |
+| --- | --- | --- |
+| 0. Cross-tool feasibility | T001–T004 | Record the inventory and selection. Check skill discovery, script execution, sample context and opt-in logging on the selected client when available. |
+| 1. Core extraction | T005–T008 | Run the same skill from two unrelated project roots and replay existing personal workflows against isolated fixtures. |
+| 2. CLI foundation | T009–T012 | Repeat setup and init without duplicates. Verify doctor detects broken configuration and setup supports an empty client inventory. |
+| 3. Tool adapters | T013–T016 | Verify selected adapters without overwriting existing instructions. Test the manual fallback with no clients and check duplicate skills when multiple adapters are selected. |
+| 4. Project context | T017–T020 | Reload saved context in a fresh session. Check cross-client handoff only with two selected clients. Verify isolation, stale context detection and a clean Git tree in external mode. |
+| 5. Research and planning | T021–T024 | Produce a cited brief, decision, plan and linked tasks. Repeat without duplicates or source edits and verify a read-only preview. |
+| 6. AI analytics | T025–T028 | Apply migrations in an isolated PostgreSQL test database and reconcile fixture totals by tool, project and skill. Verify no writes with tracking off, unknown values for missing data and core operation offline. |
+| 7. Evaluation | T029–T032 | Evaluate three projects with one selected client when available. Document sample sizes, deferred checks and limitations. Separate synthetic and live observations. |
+| 8. Distribution | T033–T036 | Install from a local npm tarball in a clean environment, upgrade and uninstall without losing user data. External publication needs separate approval. |
+
 ## Later, only with evidence
 
 - Try an external tool when a real workflow exposes a gap. Record auth, tool discovery and one result before adoption.
