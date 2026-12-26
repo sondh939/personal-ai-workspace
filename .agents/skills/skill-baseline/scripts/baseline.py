@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import median
 
 HEADER = "Date Request Skill Calls Seconds Tokens Verdict Evidence".split()
+COMMANDS = "Attempts Failed Retries RecoverySeconds RecoveryTokens Categories".split()
 DEFAULT = Path("reports/skills/runs.md")
 
 
@@ -29,7 +30,28 @@ def measure(text, integer):
     return value
 
 
-def read_log(path):
+def command_stats(fields, row):
+    if not fields or fields == ["-"] * len(COMMANDS):
+        return None
+    attempts, failed, retries, seconds, tokens, categories = fields
+    a, f, r = (measure(v, True) for v in (attempts, failed, retries))
+    if None in (a, f, r) or not 0 <= r <= f <= a or (r and r == a):
+        raise ValueError("invalid attempts, failures or retries")
+    sec, tok = measure(seconds, False), measure(tokens, True)
+    if not f and (sec or tok or categories != "-"):
+        raise ValueError("recovery without a failure")
+    for recovery, total in zip((sec, tok), row[1:3]):
+        if recovery is not None and total is not None and recovery > total:
+            raise ValueError("recovery exceeds measured effort")
+    if f:
+        names = categories.split(",")
+        if (len(names) > f or len(set(names)) != len(names)
+                or any(not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", n) for n in names)):
+            raise ValueError("expected unique failure categories")
+    return a, f, r, sec, tok, categories
+
+
+def read_log(path, commands=None):
     rows = {}
     if path == DEFAULT and not path.exists():
         return rows
@@ -42,14 +64,14 @@ def read_log(path):
             if not (line.startswith("|") and line.endswith("|")):
                 raise ValueError("expected a Markdown table row")
             cells = [s.strip() for s in line[1:-1].split("|")]
-            if cells == HEADER:
-                header = True
+            if cells in (HEADER, HEADER + COMMANDS):
+                header = len(cells)
                 continue
-            if not header or len(cells) != len(HEADER):
+            if not header or len(cells) != header:
                 raise ValueError("check column names and count")
             if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
                 continue
-            day, request, skill, calls, seconds, tokens, verdict, evidence = cells
+            day, request, skill, calls, seconds, tokens, verdict, evidence = cells[:8]
             if not re.fullmatch(r"[A-Za-z0-9_-]+", request):
                 raise ValueError("invalid request ID")
             if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", skill):
@@ -63,6 +85,9 @@ def read_log(path):
                 raise ValueError(f"duplicate entry {key}")
             rows[key] = (measure(calls, True), measure(seconds, False),
                          measure(tokens, True), verdict)
+            stats = command_stats(cells[8:], rows[key])
+            if stats is not None and commands is not None:
+                commands[key] = stats
         except (ValueError, OverflowError) as exc:
             raise ValueError(f"{path}:{i}: {exc}") from exc
     return rows
@@ -77,7 +102,27 @@ def effort(samples, index):
     return f"{median(values):g} (n={len(values)})" if values else "—"
 
 
-def report(rows, start, end):
+def command_report(rows, commands, start, end):
+    groups = defaultdict(list)
+    for key, stats in commands.items():
+        if start <= key[0] <= end:
+            groups[key[2]].append((*stats, rows[key][3]))
+    print("\n## Command execution\n")
+    print("| Skill | Samples | Attempts | Failed | Retries | Success | First pass | Recovery s | Recovery tokens | Categories |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |")
+    for skill, samples in sorted(groups.items()):
+        attempts, failed, retries = (sum(s[i] for s in samples) for i in range(3))
+        graded = [s for s in samples if s[6] != "unknown"]
+        first = sum(s[6] == "pass" and not s[1] and not s[2] for s in graded)
+        failures = [s for s in samples if s[1]]
+        categories = sorted({c for s in failures for c in s[5].split(",")})
+        cells = [skill, str(len(samples)), str(attempts), str(failed), str(retries),
+                 ratio(attempts-failed, attempts), ratio(first, len(graded)),
+                 effort(failures, 3), effort(failures, 4), ", ".join(categories) or "—"]
+        print("| " + " | ".join(cells) + " |")
+
+
+def report(rows, start, end, commands=None):
     groups = defaultdict(list)
     requests = set()
     for (day, request, skill), row in rows.items():
@@ -102,6 +147,8 @@ def report(rows, start, end):
                  ratio(graded, uses), str(unknown)]
         print("| " + " | ".join(cells) + " |")
     print("\nOnly recorded requests are represented. A pass applies to the checked criteria.")
+    if commands:
+        command_report(rows, commands, start, end)
 
 
 if __name__ == "__main__":
@@ -113,6 +160,7 @@ if __name__ == "__main__":
     if args.start > args.end:
         parser.error("start must be on or before end")
     try:
-        report(read_log(args.log), args.start, args.end)
+        commands = {}
+        report(read_log(args.log, commands), args.start, args.end, commands)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

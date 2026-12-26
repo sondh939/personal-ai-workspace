@@ -59,13 +59,15 @@ Examples only. Replace sample IDs with your own. Add “preview only” or “ch
 
 ## Measure skills on demand
 
-The [skill-baseline skill](.agents/skills/skill-baseline/SKILL.md) uses an opt-in Markdown ledger at `reports/skills/runs.md`. No background collection runs. Existing notes and task estimates do not provide per-skill measurements.
+Automatic logging is enabled by the workspace instructions. The agent uses [skill-baseline](.agents/skills/skill-baseline/SKILL.md) to record observed skills in the Git-ignored `reports/skills/runs.md` when finishing live work. No background process observes other sessions. Interrupted requests may be missing. Questions, previews, experiments and baseline reporting are excluded. Use isolated roots for tests. To skip logging for a request, add “không ghi log”. To disable it persistently, change the automatic logging rule in AGENTS.md.
 
-1. Ask “Bắt đầu ngày mới và ghi số liệu từng skill cho yêu cầu này.” Each skill used shares the same request ID. The ledger keeps only measurements and short evidence.
+1. Ask “Bắt đầu ngày mới.” Each applied skill shares the same request ID. The ledger keeps only measurements and short evidence.
 2. To correct a grade, identify the recorded row, for example “Cập nhật kết quả daily-planning ngày 2026-12-26 mã R001 thành không đạt vì chọn việc bị chặn.” Use an actual date and ID.
 3. Ask “$skill-baseline Lưu báo cáo baseline 30 ngày gần nhất.” A snapshot goes into `reports/skills/`. For a read-only comparison ask “So sánh baseline skill tuần này với tuần trước, chỉ xem trước.”
 
-Usage is the share of logged requests that used each skill. Effort uses median attributable tool calls, seconds and tokens when measured. Accuracy is the pass rate among graded uses. Check grading coverage before interpreting a rate. Unknown outcomes and missing measurements stay separate.
+Usage is the share of logged requests that used each skill. Effort uses median attributable tool calls, seconds and tokens when measured. The agent samples current-thread time and cumulative token counters around eligible skill work. Explicit session reconciliation reports completed request totals separately. Cached input is included. Accuracy is the pass rate among graded uses. Check grading coverage before interpreting a rate. Unknown outcomes and missing measurements stay separate.
+
+Command tracking is agent-assisted. The optional `record.py --commands` group records attempts, failures, retries, recovery seconds, recovery tokens and categories per skill. Older rows remain unmeasured. The report distinguishes command success from first-pass completion. Recovery is included in total effort. Run the isolated regression suite with `python3 -B -m unittest discover -s .agents/skills/skill-baseline/tests -v`.
 
 Try the [synthetic ledger](examples/skill-runs.md) with Python 3.9+ and its standard library, or ask Codex to apply the formulas directly. The command only prints a table.
 
