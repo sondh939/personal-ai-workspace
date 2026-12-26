@@ -1,0 +1,8 @@
+# Local personal data. Share only synthetic examples.
+/memory/
+/tasks/
+/knowledge/
+/reports/
+.env
+.env.*
+.DS_Store
