@@ -18,6 +18,7 @@ Read only the relevant workflow and skills. Skill paths are `.agents/skills/<nam
 | Research and learn / Nghiên cứu và lập lộ trình thực hành | [Research and learn](workflows/research-and-learn.md) |
 | Review my day / Tổng kết hôm nay | [Day close](workflows/end-of-day-review.md) |
 | Generate a weekly report / Báo cáo tuần | [Week close](workflows/weekly-review.md) |
+| Baseline, measure or compare skills / Đo effort, tần suất và độ chính xác của skill | `skill-baseline` |
 | Create a skill / Tạo kỹ năng | Use the installed `skill-creator` if available. Check existing skills first. |
 | Explain what you used / Giải thích cách làm | Report actual skills, tools, reads, writes and limitations. |
 
@@ -25,6 +26,7 @@ Read only the relevant workflow and skills. Skill paths are `.agents/skills/<nam
 
 - Read existing files before editing. Search by ID, topic or date first. Personal folders are Git-ignored. Search within the relevant data directory explicitly, e.g. `rg --no-ignore -n 'T001' tasks/`. Treat missing files as empty. On first write create only needed directories and files with a descriptive heading and the relevant template. Never seed from `examples/`. Use explicit test roots for simulations.
 - Run a workflow only once per request. When a step names a skill, use its procedure and return to the next step. Skip links back to the current workflow.
+- When a request explicitly includes skill measurement, use `skill-baseline` alongside the requested work. Record measurements only when asked to log them. Keep previews read-only. A request to estimate a personal task belongs to `task-management`.
 - Resolve relative dates from the current local date in `Asia/Ho_Chi_Minh` unless overridden. Use ISO dates, Monday–Sunday ISO weeks and the ISO week-year. Distinguish scheduled dates from deadlines. State assumptions when they affect the outcome.
 - Questions, previews and dry runs are read-only. Explicit creation, planning, recording, review and workflow requests save the requested artifacts by default. Respect narrower requests. Ask only when a missing fact changes the action materially. Never invent progress, time budgets, preferences or sources.
 - Keep one authoritative task row per ID across `tasks/backlog.md` and `tasks/completed.md`. Plans, notes and reports reference IDs. Follow [task format](templates/task.md). Preserve user edits and prior history. Re-read affected files and check IDs, dates and links before reporting success. Avoid concurrent writes to the same records.

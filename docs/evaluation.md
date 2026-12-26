@@ -20,6 +20,14 @@ Run on 2026-12-26. Fixtures use explicit simulation dates. See [practice prompts
 
 The solo and delegated runs agreed on the important IDs and date boundaries. Independent agents could test learning and planning concurrently without sharing writable records. Comparing their files required extra coordination. Keep one agent for routine use. Request parallel reviewers when an independent check is worth that cost. This trial did not measure speed or cost savings.
 
+## Skill baseline
+
+On 2026-12-26 the new skill passed the bundled metadata validator. Codex returned eight enabled project skills with no discovery errors using a temporary home. The [example ledger](../examples/skill-runs.md) and [replay command](../README.md#measure-skills-on-demand) exercise the calculation separately from live observations.
+
+For Dec 21–23, three logged requests contained five skill uses. Daily planning had a median of four calls across two measurements, 15 seconds across three and 700 tokens across two. One of two graded outputs passed. The third use was ungraded. Task management recorded zero calls and no measured duration. An empty live ledger produced no rates.
+
+Temporary checks also covered date boundaries, repeated IDs across dates, multiple requests on one day, corrected grades, historical skill names and rejection of duplicate rows, negative effort and unsupported verdicts. The calculator left its inputs unchanged. These checks validate the aggregation. Real-world coverage depends on which requests are recorded and how carefully each outcome is checked.
+
 ## Limits and next checks
 
 These are observed runs of natural-language procedures. Wording, resource selection and skill activation can vary by client and session. Recheck discovery in the target client after moving the project. Local Markdown has no lock or transactional writes. If a move is interrupted, inspect both task lists before continuing.

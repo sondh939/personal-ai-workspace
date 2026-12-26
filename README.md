@@ -32,6 +32,7 @@ For a practice run with zero personal changes, start with the [sample week](exam
 | Recall | Show me my current goals. | Cho tôi xem mục tiêu hiện tại. |
 | Extend | Help me create a new skill. | Giúp tôi tạo kỹ năng mới. |
 | Inspect | Explain which skills and tools you used. | Giải thích các kỹ năng và công cụ vừa dùng. |
+| Measure | Compare skill usage, effort and accuracy this month. | So sánh mức sử dụng, effort và độ chính xác từng skill tháng này. |
 
 Examples only. Replace sample IDs with your own. Add “preview only” or “chỉ xem trước” to any request to suppress writes.
 
@@ -55,6 +56,24 @@ Examples only. Replace sample IDs with your own. Add “preview only” or “ch
 - `knowledge/` holds notes, research and personal learning plans. `reports/daily/` and `reports/weekly/` hold dated reports. **[ROADMAP.md](ROADMAP.md)** tracks development of this workspace.
 - Git ignores these four live directories. A clone starts with empty personal data. Codex creates missing records on first write. Keep a separate private backup if needed. Git exclusions provide neither encryption nor protection from tools you authorize to read the files. Avoid secrets.
 - A session can use data it can access in this folder. A different machine needs its own copy. Check the resulting files after edits and avoid simultaneous writes from two sessions.
+
+## Measure skills on demand
+
+The [skill-baseline skill](.agents/skills/skill-baseline/SKILL.md) uses an opt-in Markdown ledger at `reports/skills/runs.md`. No background collection runs. Existing notes and task estimates do not provide per-skill measurements.
+
+1. Ask “Bắt đầu ngày mới và ghi số liệu từng skill cho yêu cầu này.” Each skill used shares the same request ID. The ledger keeps only measurements and short evidence.
+2. To correct a grade, identify the recorded row, for example “Cập nhật kết quả daily-planning ngày 2026-12-26 mã R001 thành không đạt vì chọn việc bị chặn.” Use an actual date and ID.
+3. Ask “$skill-baseline Lưu báo cáo baseline 30 ngày gần nhất.” A snapshot goes into `reports/skills/`. For a read-only comparison ask “So sánh baseline skill tuần này với tuần trước, chỉ xem trước.”
+
+Usage is the share of logged requests that used each skill. Effort uses median attributable tool calls, seconds and tokens when measured. Accuracy is the pass rate among graded uses. Check grading coverage before interpreting a rate. Unknown outcomes and missing measurements stay separate.
+
+Try the [synthetic ledger](examples/skill-runs.md) with Python 3.9+ and its standard library, or ask Codex to apply the formulas directly. The command only prints a table.
+
+```sh
+python3 .agents/skills/skill-baseline/scripts/baseline.py --log examples/skill-runs.md --start 2026-12-21 --end 2026-12-23
+```
+
+Expect three distinct requests. Daily planning appears in all three. Its two measured call counts have a median of four. One of the two graded plans passes and one plan remains ungraded.
 
 ## Inspect and extend
 
