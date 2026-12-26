@@ -1,8 +1,10 @@
-# Local personal data. Share only synthetic examples.
+# Local personal data. Task records are tracked.
 /memory/
-/tasks/
 /knowledge/
 /reports/
 .env
 .env.*
 .DS_Store
+
+# Local Python development environment
+/.venv/

@@ -38,6 +38,8 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 | 7. Evaluation | T029–T032 | Evaluate three projects with one selected client when available. Document sample sizes, deferred checks and limitations. Separate synthetic and live observations. |
 | 8. Distribution | T033–T036 | Install from a local npm tarball in a clean environment, upgrade and uninstall without losing user data. External publication needs separate approval. |
 
+2026-12-26 — [Phase 0 completed](docs/aiw-phase-0.md) on Codex with two synthetic examples. Tracking was off. Enabled logging remains unverified.
+
 ## Later, only with evidence
 
 - Try an external tool when a real workflow exposes a gap. Record auth, tool discovery and one result before adoption.

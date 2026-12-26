@@ -1,0 +1,10 @@
+# Completed tasks
+
+- [x] T001 | AIW 0 — Tạo hai project mẫu độc lập và bộ tiêu chí so sánh cho cùng một prompt project-summary | P2 | done | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T002 | AIW 0 — Viết skill project-summary và script dùng chung để tóm tắt stack, kiến trúc, lệnh build và test kèm bằng chứng | P2 | done | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T003 | AIW 0 — Quét chỉ đọc các công cụ AI và skill cấp người dùng, project trước khi chọn một công cụ khả dụng để thử project-summary, script, context mẫu và metrics khi bật tracking. Nếu không có, ghi lý do và hoãn phần thử | P2 | done | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T004 | AIW 0 — Lập bảng tương thích từ T003, phân biệt phát hiện, đã thử và chưa thử kèm lý do. Ghi quyết định về quyền, instructions, cách cài và giới hạn đo lường | P2 | done | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T037 | AIW 0 — Tạo hai thư mục mẫu độc lập có stack khác nhau, một mẫu thiếu lệnh test để kiểm tra cách xử lý thông tin chưa rõ | P2 | done | created 2026-12-26 | parent T001 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T038 | AIW 0 — Chốt prompt project-summary và bảng đáp án từng mẫu cho tên, stack, kiến trúc, lệnh build và test kèm đường dẫn làm bằng chứng | P2 | done | created 2026-12-26 | parent T001 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T039 | AIW 0 — Quét chỉ đọc công cụ và skill ở cấp người dùng và project, ghi nguồn phát hiện, khả năng sử dụng và lý do chọn tối đa một client | P2 | done | created 2026-12-26 | parent T003 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26
+- [x] T040 | AIW 0 — Chạy cùng prompt trên hai mẫu bằng client đã chọn, đối chiếu T038 và kiểm tra script, context, metrics thử nếu bật. Nếu thiếu client, ghi lý do hoãn | P2 | done | created 2026-12-26 | parent T003 | plan ROADMAP.md#ai-engineering-workspace | completed 2026-12-26

@@ -1,0 +1,2 @@
+# Used by the skill-creator validator.
+PyYAML==6.0.3

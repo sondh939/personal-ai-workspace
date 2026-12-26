@@ -1,0 +1,8 @@
+{
+  "name": "greet",
+  "private": true,
+  "scripts": {
+    "build": "node --check greet.js",
+    "test": "node --test greet.test.js"
+  }
+}

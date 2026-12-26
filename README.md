@@ -54,7 +54,7 @@ Examples only. Replace sample IDs with your own. Add “preview only” or “ch
 - `memory/profile.md`, `preferences.md` and `goals.md` keep stable context. Tell Codex when a preference changes. Check recall in a new session.
 - `tasks/backlog.md` contains open, active and blocked tasks. A completed row moves to `tasks/completed.md` with its ID and completion date. See the [row format](templates/task.md).
 - `knowledge/` holds notes, research and personal learning plans. `reports/daily/` and `reports/weekly/` hold dated reports. **[ROADMAP.md](ROADMAP.md)** tracks development of this workspace.
-- Git ignores these four live directories. A clone starts with empty personal data. Codex creates missing records on first write. Keep a separate private backup if needed. Git exclusions provide neither encryption nor protection from tools you authorize to read the files. Avoid secrets.
+- Git tracks `tasks/`, including the daily plan. Anyone with repository access can read committed tasks and their history. Git ignores `memory/`, `knowledge/` and `reports/`. Codex creates missing records on first write. Keep a separate private backup if needed. Git exclusions provide neither encryption nor protection from tools you authorize to read the files. Avoid secrets.
 - A session can use data it can access in this folder. A different machine needs its own copy. Check the resulting files after edits and avoid simultaneous writes from two sessions.
 
 ## Measure skills on demand
