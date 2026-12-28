@@ -46,6 +46,8 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 
 2026-12-28 — [Phase 1 completed](docs/aiw-phase-1.md). Verified isolated task writes in two projects and scripted replays of all four personal workflows. Phase 2 starts with T009.
 
+2026-12-28 — [Phase 2 completed](docs/aiw-phase-2.md). Verified the linked CLI outside the checkout, repeat setup and init, empty discovery, project identity, prompt assets and doctor failures. T012 now checks VS Code extensions, bundled Codex and macOS applications. Verified Codex selection and doctor with an empty PATH. Phase 3 starts with adapter selection after a fresh scan.
+
 ### Prompt engineering acceptance criteria
 
 On 2026-12-28 the owner prioritized T055–T059 ahead of the remaining phases. These subtasks count toward their linked parents. Retain the phase order for all other work and apply the checks below alongside the original exit checks. Use the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md) for status.

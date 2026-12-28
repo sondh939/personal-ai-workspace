@@ -2,10 +2,6 @@
 
 ## AI Engineering Workspace
 
-- [ ] T009 | AIW 2 — Tạo CLI aiw bằng TypeScript với kiểm thử và xác minh chạy qua npm link từ thư mục khác | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T010 | AIW 2 — Xây dựng aiw setup dùng kết quả quét để chọn công cụ, hỗ trợ chế độ thủ công khi không có công cụ, mặc định lưu ngoài repo và tắt tracking, chạy lại không ghi đè cấu hình | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T011 | AIW 2 — Xây dựng aiw init, projects và status với ID ổn định cho project trùng tên, đổi đường dẫn, monorepo và worktree | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T012 | AIW 2 — Xây dựng aiw doctor, tools và skills để quét lại công cụ và skill người dùng, project, phân biệt khả dụng, thiếu và chưa xác minh, kiểm tra cấu hình và quyền lưu trữ | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T013 | AIW 3 — Nếu Codex khả dụng và được chọn, tích hợp adapter và kiểm tra xung đột với AGENTS.md cùng skill có sẵn. Nếu chưa, tạm hoãn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T014 | AIW 3 — Nếu Claude Code khả dụng và được chọn, tích hợp adapter và kiểm tra gọi skill trực tiếp và tự động. Nếu chưa, tạm hoãn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T015 | AIW 3 — Tích hợp Copilot cho client khả dụng được chọn, kiểm tra riêng CLI hoặc Copilot trong VS Code và ghi rõ client chưa thử. Tạm hoãn nếu không có client phù hợp | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
@@ -33,9 +29,6 @@
 
 ### Implementation subtasks
 
-- [ ] T042 | AIW 2 — Thử setup hai lần với danh sách công cụ rỗng và cấu hình có sẵn, kiểm tra cấu hình không bị ghi đè và tracking mới mặc định tắt | P2 | open | created 2026-12-26 | parent T010 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T043 | AIW 2 — Kiểm tra ID khi init lặp lại, di chuyển project và tạo hai repo trùng tên, xác nhận không gộp nhầm dữ liệu | P2 | open | created 2026-12-26 | parent T011 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T044 | AIW 2 — Ghi quy tắc định danh monorepo và worktree, kiểm thử projects và status theo quy tắc đó | P2 | open | created 2026-12-26 | parent T011 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T045 | AIW 3 — Chạy hướng dẫn Markdown và script trên mẫu không có client, kiểm tra kết quả mà không cài thêm công cụ | P2 | open | created 2026-12-26 | parent T016 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T046 | AIW 4 — Đổi một file nguồn ở mẫu A, mở lại phiên và xác nhận context A được cập nhật, B giữ nguyên và chế độ external không tạo thay đổi Git ngoài dự kiến | P2 | open | created 2026-12-26 | parent T020 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T047 | AIW 5 — Chạy preview và đối chiếu cây file trước sau, kiểm tra truy vấn nghiên cứu không chứa dữ liệu riêng của mẫu | P2 | open | created 2026-12-26 | parent T024 | plan ROADMAP.md#ai-engineering-workspace

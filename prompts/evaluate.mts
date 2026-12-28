@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { Ajv } from 'ajv'
-import { matches, requireValid as check } from './contract.mts'
+import { evidenceMatches as evidence, matches, requireValid as check } from './contract.mts'
 import { prepare } from './tasks.mts'
 
 type Case = {
@@ -50,18 +50,6 @@ const validRun = ajv.compile<Run>({
       },
     },
   },
-})
-const evidence = ajv.compile<{ status: string }>({
-  type: 'object',
-  additionalProperties: false,
-  required: ['status', 'answer'],
-  properties: {
-    status: { enum: ['ok', 'insufficient_evidence'] },
-    answer: { type: ['string', 'null'] },
-  },
-  if: { properties: { status: { const: 'ok' } } },
-  then: { properties: { answer: { type: 'string', pattern: '\\S' } } },
-  else: { properties: { answer: { type: 'null' } } },
 })
 export const cases: Case[] = JSON.parse(
   readFileSync(new URL('../evaluations/cases.json', import.meta.url), 'utf8'),

@@ -2,11 +2,28 @@ import { Ajv } from 'ajv'
 import { createHash } from 'node:crypto'
 import { readAsset } from './core/paths.mts'
 
-const read = (name: string) => readAsset('prompts', name)
-const evidence = read('evidence.v1.txt')
-const template = read('task.v1.txt')
-const schema = read('task.v1.json')
-const format = readAsset('templates', 'task.md')
+function asset(group: 'prompts' | 'templates', name: string) {
+  const text = readAsset(group, name)
+  if (!text.trim()) throw new Error('Empty asset ' + name)
+  return text
+}
+const routes = JSON.parse(asset('prompts', 'routes.json'))
+function route(id: 'task' | 'evidence') {
+  const entry = routes?.[id]
+  if (entry?.version !== 'v1') throw new Error('Missing or unsupported version for ' + id)
+  const base = id + '.' + entry.version
+  if (entry.template !== base + '.txt') throw new Error('Invalid template reference for ' + id)
+  if (entry.schema !== base + '.json') throw new Error('Invalid schema reference for ' + id)
+  const template = asset('prompts', entry.template)
+  const schema = asset('prompts', entry.schema)
+  const definition = JSON.parse(schema)
+  if (definition?.type !== 'object' || !definition.properties?.status ||
+      definition.additionalProperties !== false) throw new Error('Invalid schema for ' + id)
+  return { template, schema }
+}
+const { template: evidence, schema: evidenceSchema } = route('evidence')
+const { template, schema } = route('task')
+const format = asset('templates', 'task.md')
 const prefix = [template, format, schema].join('\n')
 function metadata(id: string, stable: string) {
   return { id, version: 'v1', hash: createHash('sha256').update(stable).digest('hex') }
@@ -21,6 +38,7 @@ export type Result = {
 
 const ajv = new Ajv({ strict: true, ownProperties: true })
 export const matches = ajv.compile<Result>(JSON.parse(schema))
+export const evidenceMatches = ajv.compile<{ status: string }>(JSON.parse(evidenceSchema))
 export function requireValid(condition: unknown, reason: string): asserts condition {
   if (!condition) throw new Error(reason)
 }

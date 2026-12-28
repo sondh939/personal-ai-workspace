@@ -1,0 +1,308 @@
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import {
+  chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
+  realpathSync, renameSync, rmSync, symlinkSync, writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test, { type TestContext } from 'node:test'
+import { toolkitRoot } from './core/paths.mts'
+
+const prompts = join(toolkitRoot, 'prompts')
+const read = (file: string) => readFileSync(file, 'utf8')
+function folder(path: string) {
+  mkdirSync(path, { recursive: true })
+  return path
+}
+function fixture(t: TestContext) {
+  const base = realpathSync(mkdtempSync(join(tmpdir(), 'aiw-cli-')))
+  t.after(() => rmSync(base, { recursive: true, force: true }))
+  const home = folder(join(base, 'user'))
+  const state = join(home, '.aiw')
+  const root = folder(join(base, 'project'))
+  const bin = folder(join(base, 'empty-path'))
+  const env = { HOME: home, PATH: bin }
+  const cli = join(prompts, 'aiw.mts')
+  function call(cwd: string, command: string, exit = 0, input?: unknown, executable = cli) {
+    const result = spawnSync(process.execPath, [executable, ...command.split(' ')], {
+      env, cwd, encoding: 'utf8', input: JSON.stringify(input),
+    })
+    assert.ifError(result.error)
+    assert.equal(result.status, exit, command + ' ' + result.stderr + result.stdout)
+    return result.stdout ? JSON.parse(result.stdout) : result.stderr
+  }
+  return { base, home, state, root, bin, call, env, cli }
+}
+
+test('offline npm link exposes aiw outside the toolkit with an isolated prefix', (t) => {
+  const { base, home, root, cli } = fixture(t)
+  const prefix = join(base, 'prefix')
+  const env = {
+    ...process.env, HOME: home, AIW_HOME: join(home, '.aiw'),
+    npm_config_prefix: prefix, npm_config_cache: join(base, 'cache'),
+  }
+  execFileSync('npm', ['link', '--offline', '--ignore-scripts', '--no-audit', '--no-fund'],
+    { cwd: prompts, env })
+  const linked = join(prefix, 'bin/aiw')
+  assert.equal(realpathSync(linked), cli)
+  const run = (command: string) => JSON.parse(execFileSync(linked, [command], { cwd: root, env, encoding: 'utf8' }))
+  assert.equal(run('setup').created, true)
+  assert.equal(run('init').id, run('status').project.id)
+  assert.equal(run('doctor').ok, true)
+  assert.deepEqual(readdirSync(root), [])
+})
+
+test('empty PATH, repeat setup, existing preferences and broken config', (t) => {
+  const { root, state, call } = fixture(t)
+  const file = join(state, 'config.json')
+  assert.match(call(root, 'setup --tools codex', 1), /Unavailable/)
+  assert.ok(!existsSync(state))
+  const first = call(root, 'setup')
+  assert.deepEqual(first.available, [])
+  assert.deepEqual(first.config, { version: 1, tracking: false, storage: 'external', adapters: [] })
+  const before = read(file)
+  assert.equal(call(root, 'setup').created, false)
+  assert.equal(read(file), before)
+  assert.equal(call(root, 'doctor').ok, true)
+  const custom = JSON.stringify({ ...first.config, adapters: ['claude'], tracking: true })
+  writeFileSync(file, custom)
+  assert.equal(call(root, 'setup').config.tracking, true)
+  assert.equal(read(file), custom)
+  assert.match(call(root, 'doctor', 1).issues.join(), /claude/)
+  for (const broken of ['{', '{"version":2}', '{"version":1,"tracking":"no"}']) {
+    writeFileSync(file, broken)
+    assert.equal(call(root, 'doctor', 1).ok, false)
+    call(root, 'setup', 1)
+    assert.equal(read(file), broken)
+  }
+})
+
+test('fresh client and skill discovery never executes a candidate', (t) => {
+  const { root, home, bin, call } = fixture(t)
+  const fake = join(bin, 'codex')
+  writeFileSync(fake, '#!/bin/sh\ntouch ran\n', { mode: 0o600 })
+  assert.deepEqual(call(root, 'tools'), [])
+  assert.deepEqual(call(root, 'skills'), [])
+  assert.equal(call(root, 'tools --all').find((item: any) => item.id === 'codex').status, 'unverified')
+  chmodSync(fake, 0o700)
+  assert.deepEqual(call(root, 'tools').map((item: { id: string }) => item.id), ['codex'])
+  assert.deepEqual(call(root, 'setup --tools codex').config.adapters, ['codex'])
+  const user = folder(join(home, '.codex/skills/.system/hello'))
+  const local = folder(join(root, '.agents/skills/hello'))
+  const definition = '---\nname: hello\ndescription: Test skill\n---\n'
+  writeFileSync(join(user, 'SKILL.md'), definition)
+  writeFileSync(join(local, 'SKILL.md'), 'broken')
+  folder(join(root, '.agents/skills/empty'))
+  const scan = () => call(root, 'skills --all').filter((item: any) => item.entries.length)
+  const [a, b] = scan()
+  assert.equal(a.scope, 'user')
+  assert.deepEqual(a.entries, [{ name: '.system/hello', status: 'available' }])
+  assert.equal(b.scope, 'project')
+  assert.deepEqual(b.entries, [{ name: 'empty', status: 'missing' }, { name: 'hello', status: 'unverified' }])
+  assert.deepEqual(call(root, 'skills'), [a])
+  writeFileSync(join(local, 'SKILL.md'), definition)
+  assert.equal(scan()[1].entries[1].status, 'available')
+  assert.deepEqual(call(root, 'skills'), [a, { ...b, entries: [{ name: 'hello', status: 'available' }] }])
+  renameSync(fake, fake + '.off')
+  assert.match(call(root, 'doctor', 1).issues.join(), /codex/)
+  assert.ok(!existsSync(join(root, 'ran')))
+})
+
+test('Codex fallback follows the VS Code index and preserves PATH precedence', (t) => {
+  const { root, home, bin, call } = fixture(t)
+  const extensions = folder(join(home, '.vscode/extensions'))
+  const platform = process.platform === 'darwin' ? 'macos' : 'linux'
+  const cpu = process.arch === 'arm64' ? 'aarch64' : 'x86_64'
+  function install(version: string) {
+    const relativeLocation = 'openai.chatgpt-' + version + '-' + process.platform + '-' + process.arch
+    const dir = folder(join(extensions, relativeLocation))
+    const target = folder(join(dir, 'bin', platform + '-' + cpu))
+    const path = join(target, 'codex')
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ publisher: 'openai', name: 'chatgpt', version }))
+    writeFileSync(path, '#!/bin/sh\n: > ran\n', { mode: 0o700 })
+    return { path, relativeLocation }
+  }
+  const scan = () => call(root, 'tools --all').find((item: { id: string }) => item.id === 'codex')
+  const first = install('1.0.0')
+  assert.equal(scan().path, first.path)
+  const current = install('2.0.0')
+  assert.equal(scan().status, 'unverified')
+  const registry = join(extensions, 'extensions.json')
+  writeFileSync(registry, JSON.stringify([
+    { identifier: { id: 'openai.chatgpt' }, relativeLocation: current.relativeLocation },
+  ]))
+  const result = scan()
+  assert.equal(result.status, 'available')
+  assert.equal(result.sources.cli, 'missing')
+  assert.equal(result.sources.vscode, 'installed')
+  assert.equal(result.sources.bundledCli, 'available')
+  assert.equal(result.invocation, 'unverified')
+  assert.equal(result.path, current.path)
+  const [available] = call(root, 'tools')
+  assert.equal(available.path, current.path)
+  assert.equal(available.sources.cli, undefined)
+  assert.equal(available.sources.vscode, 'installed')
+  assert.equal(available.sources.bundledCli, 'available')
+  assert.deepEqual(call(root, 'setup --tools codex').config.adapters, ['codex'])
+  assert.equal(call(root, 'doctor').ok, true)
+  const standalone = join(bin, 'codex')
+  copyFileSync(current.path, standalone)
+  assert.equal(scan().path, standalone)
+  rmSync(standalone)
+  chmodSync(current.path, 0o600)
+  assert.equal(scan().sources.bundledCli, 'unverified')
+  assert.match(call(root, 'doctor', 1).issues.join(), /codex/)
+  rmSync(current.path)
+  assert.equal(scan().status, 'unverified')
+  writeFileSync(registry, '[]')
+  assert.equal(scan().sources.vscode, 'missing')
+  assert.ok(!existsSync(join(root, 'ran')))
+})
+
+test('extension identity and desktop installations are separate from invocation', (t) => {
+  const { root, home, call } = fixture(t)
+  const extension = folder(join(home, '.vscode/extensions/github.copilot-chat-1.0.0'))
+  const manifest = join(extension, 'package.json')
+  const scan = () => call(root, 'tools --all').find((item: { id: string }) => item.id === 'copilot')
+  writeFileSync(manifest, JSON.stringify({ publisher: 'other', name: 'copilot-chat', version: '1.0.0' }))
+  assert.equal(scan().sources.vscode, 'unverified')
+  writeFileSync(manifest, JSON.stringify({ publisher: 'GitHub', name: 'copilot-chat', version: '1.0.0' }))
+  const app = folder(join(home, 'Applications/GitHub Copilot.app/Contents'))
+  writeFileSync(join(app, 'Info.plist'), '<plist/>')
+  const result = scan()
+  assert.equal(result.sources.vscode, 'installed')
+  assert.equal(result.sources.desktop, process.platform === 'darwin' ? 'installed' : 'missing')
+  assert.equal(result.status, 'unverified')
+  assert.equal(result.path, undefined)
+  assert.deepEqual(call(root, 'tools'), [])
+  assert.match(call(root, 'setup --tools copilot', 1), /Unavailable/)
+})
+
+test('same names, repeated init, renames, replacements and explicit relocation', (t) => {
+  const { root, state, base, home, call } = fixture(t)
+  const other = folder(join(base, 'other/project'))
+  for (const cwd of [root, other]) {
+    execFileSync('git', ['init', '-q'], { cwd, env: { HOME: home, PATH: process.env.PATH } })
+  }
+  const moved = join(base, 'moved')
+  call(root, 'setup')
+  assert.equal(call(root, 'status').project.status, 'unregistered')
+  const initial = call(root, 'init')
+  const registry = join(state, 'projects.json')
+  const snapshot = read(registry)
+  assert.deepEqual(call(root, 'init'), initial)
+  assert.equal(read(registry), snapshot)
+  const second = call(other, 'init')
+  assert.notEqual(second.id, initial.id)
+  renameSync(root, moved)
+  assert.equal(call(moved, 'status').project.status, 'moved')
+  assert.equal(call(moved, 'init').id, initial.id)
+  assert.equal(call(other, 'status').project.id, second.id)
+  const replacement = folder(root)
+  call(replacement, 'init --relocate ' + initial.id, 1)
+  rmSync(moved, { recursive: true })
+  assert.equal(call(replacement, 'init --relocate ' + initial.id).id, initial.id)
+  renameSync(other, moved)
+  folder(other)
+  assert.equal(call(other, 'status').project.status, 'replaced')
+  call(other, 'init', 1)
+  const list = call(root, 'projects')
+  assert.equal(list.length, 2)
+  assert.equal(list[0].root, root)
+  assert.equal(list[1].status, 'replaced')
+  assert.equal(call(moved, 'init').id, second.id)
+  assert.notEqual(call(other, 'init').id, second.id)
+  const lock = registry + '.lock'
+  writeFileSync(lock, '123')
+  assert.match(call(root, 'doctor', 1).issues.join(), /locked/)
+  call(root, 'init', 1)
+  assert.equal(read(lock), '123')
+  rmSync(lock)
+  writeFileSync(registry, '[{}]')
+  assert.match(call(root, 'doctor', 1).issues.join(), /Registry/)
+  call(root, 'init', 1)
+  assert.equal(read(registry), '[{}]')
+})
+
+test('git monorepo packages share one registration and linked worktrees have distinct IDs', (t) => {
+  const { root, home, base, call } = fixture(t)
+  const git = (...args: string[]) => execFileSync('git', args, {
+    cwd: root, encoding: 'utf8', env: { HOME: home, PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: '1' },
+  })
+  git('init', '-q')
+  git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'empty', '--allow-empty')
+  const worktree = join(base, 'checkout')
+  git('worktree', 'add', '-q', '--detach', worktree)
+  const pkg = folder(join(root, 'packages/sample'))
+  call(pkg, 'setup')
+  const first = call(pkg, 'init')
+  assert.equal(first.root, root)
+  assert.equal(call(root, 'init').id, first.id)
+  const second = call(worktree, 'init')
+  assert.notEqual(first.id, second.id)
+  assert.equal(call(pkg, 'status').project.id, first.id)
+  assert.equal(call(worktree, 'status').project.id, second.id)
+  assert.deepEqual(call(pkg, 'projects').map((p: any) => p.root), [root, worktree])
+  assert.equal(git('status', '--porcelain'), '')
+  assert.equal(git('-C', worktree, 'status', '--porcelain'), '')
+})
+
+test('storage errors and redirection are visible without writing into the project', (t) => {
+  const { root, state, call, env } = fixture(t)
+  call(root, 'setup')
+  chmodSync(state, 0o500)
+  try {
+    assert.match(call(root, 'doctor', 1).issues.join(), /writable/)
+  } finally {
+    chmodSync(state, 0o700)
+  }
+  symlinkSync(join(state, 'config.json'), join(state, 'projects.json'))
+  call(root, 'init', 1)
+  assert.match(call(root, 'doctor', 1).issues.join(), /Registry/)
+  Object.assign(env, { AIW_HOME: join(root, 'settings') })
+  call(root, 'setup', 1)
+  assert.deepEqual(readdirSync(root), [])
+})
+
+test('both render routes preserve literal strings and require variables', (t) => {
+  const { root, call } = fixture(t)
+  for (const route of ['task', 'evidence']) {
+    const data = { ...(route === 'task' ? { date: '2026-12-28' } : {}),
+      context: 'line\n"{{request}}"', request: '${context} {{date}} \\ ' }
+    const result = call(root, 'render ' + route, 0, data)
+    assert.deepEqual(JSON.parse(result.prompt.split('\n').at(-1)), data)
+    assert.equal(result.metadata.version, 'v1')
+    call(root, 'render ' + route, 1, { request: 'x' })
+  }
+})
+
+test('doctor inspects toolkit assets even from another working directory', (t) => {
+  const { root, base, call } = fixture(t)
+  call(root, 'setup')
+  const copy = folder(join(base, 'toolkit/prompts'))
+  folder(join(copy, 'aiw'))
+  folder(join(copy, 'core'))
+  folder(join(base, 'toolkit/templates'))
+  for (const name of ['aiw.mts', 'aiw/state.mts', 'aiw/discovery.mts', 'core/contracts.mts',
+    'core/paths.mts', 'contract.mts', 'routes.json', 'task.v1.txt', 'task.v1.json',
+    'evidence.v1.txt', 'evidence.v1.json', '../templates/task.md']) {
+    copyFileSync(join(prompts, name), join(copy, name))
+  }
+  symlinkSync(join(prompts, 'node_modules'), join(copy, 'node_modules'))
+  const manifest = join(copy, 'routes.json')
+  const original = read(manifest)
+  const failure = () => call(root, 'doctor', 1, undefined, join(copy, 'aiw.mts')).issues.join()
+  for (const key of ['version', 'schema', 'template']) {
+    const routes = JSON.parse(original)
+    delete routes.task[key]
+    writeFileSync(manifest, JSON.stringify(routes))
+    assert.match(failure(), new RegExp(key))
+  }
+  writeFileSync(manifest, original)
+  assert.match(failure(), /day.md/)
+  rmSync(join(copy, 'task.v1.json'))
+  assert.match(failure(), /task.v1.json/)
+  rmSync(join(copy, 'task.v1.txt'))
+  assert.match(failure(), /task.v1.txt/)
+})

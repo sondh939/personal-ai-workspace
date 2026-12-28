@@ -1,0 +1,4 @@
+{
+  "task": { "version": "v1", "template": "task.v1.txt", "schema": "task.v1.json" },
+  "evidence": { "version": "v1", "template": "evidence.v1.txt", "schema": "evidence.v1.json" }
+}
