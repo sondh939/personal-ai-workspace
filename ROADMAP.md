@@ -44,6 +44,8 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 
 2026-12-26 — [Phase 0 completed](docs/aiw-phase-0.md) on Codex with two synthetic examples. Tracking was off. Enabled logging remains unverified.
 
+2026-12-28 — [Phase 1 completed](docs/aiw-phase-1.md). Verified isolated task writes in two projects and scripted replays of all four personal workflows. Phase 2 starts with T009.
+
 ### Prompt engineering acceptance criteria
 
 On 2026-12-28 the owner prioritized T055–T059 ahead of the remaining phases. These subtasks count toward their linked parents. Retain the phase order for all other work and apply the checks below alongside the original exit checks. Use the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md) for status.

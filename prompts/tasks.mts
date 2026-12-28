@@ -1,5 +1,5 @@
 import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { projectPaths } from './core/paths.mts'
 import { matches, requireValid as check, validDate, render, taskSchema } from './contract.mts'
 
 const idPattern = /^T\d{3,}$/
@@ -142,9 +142,9 @@ export async function callTask(
 }
 
 export function run(root: string, operation: string, output?: unknown) {
-  const base = realpathSync(root)
-  const directory = resolve(base, 'tasks')
-  const path = (key: keyof Files) => resolve(base, 'tasks', key + '.md')
+  const project = projectPaths(root)
+  const directory = project('tasks')
+  const path = (key: keyof Files) => project('tasks', key + '.md')
   const read = (key: keyof Files) => {
     const parent = lstatSync(directory, { throwIfNoEntry: false })
     check(!parent || parent.isDirectory(), 'Redirected task directory')

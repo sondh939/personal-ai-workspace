@@ -1,12 +1,12 @@
 import { Ajv } from 'ajv'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readAsset } from './core/paths.mts'
 
-const read = (name: string) => readFileSync(new URL(name, import.meta.url), 'utf8')
+const read = (name: string) => readAsset('prompts', name)
 const evidence = read('evidence.v1.txt')
 const template = read('task.v1.txt')
 const schema = read('task.v1.json')
-const format = read('../templates/task.md')
+const format = readAsset('templates', 'task.md')
 const prefix = [template, format, schema].join('\n')
 function metadata(id: string, stable: string) {
   return { id, version: 'v1', hash: createHash('sha256').update(stable).digest('hex') }

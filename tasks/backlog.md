@@ -2,10 +2,6 @@
 
 ## AI Engineering Workspace
 
-- [ ] T005 | AIW 1 — Phân loại skill, workflow và template thành phần cá nhân, phần dùng chung và phần phụ thuộc công cụ | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T006 | AIW 1 — Tách phần dùng chung và thay đường dẫn cố định bằng đường dẫn theo toolkit và project | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T007 | AIW 1 — Định nghĩa giao diện adapter và cấu trúc dữ liệu có phiên bản cho cấu hình, project và sự kiện AI | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T008 | AIW 1 — Kiểm thử phần lõi ở hai project và chạy lại bốn workflow cá nhân trên dữ liệu mẫu | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T009 | AIW 2 — Tạo CLI aiw bằng TypeScript với kiểm thử và xác minh chạy qua npm link từ thư mục khác | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T010 | AIW 2 — Xây dựng aiw setup dùng kết quả quét để chọn công cụ, hỗ trợ chế độ thủ công khi không có công cụ, mặc định lưu ngoài repo và tắt tracking, chạy lại không ghi đè cấu hình | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T011 | AIW 2 — Xây dựng aiw init, projects và status với ID ổn định cho project trùng tên, đổi đường dẫn, monorepo và worktree | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
@@ -37,7 +33,6 @@
 
 ### Implementation subtasks
 
-- [ ] T041 | AIW 1 — Chạy cùng skill từ hai thư mục gốc khác nhau và xác nhận template được đọc từ toolkit, dữ liệu chỉ ghi vào vùng thử của từng project | P2 | open | created 2026-12-26 | parent T006 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T042 | AIW 2 — Thử setup hai lần với danh sách công cụ rỗng và cấu hình có sẵn, kiểm tra cấu hình không bị ghi đè và tracking mới mặc định tắt | P2 | open | created 2026-12-26 | parent T010 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T043 | AIW 2 — Kiểm tra ID khi init lặp lại, di chuyển project và tạo hai repo trùng tên, xác nhận không gộp nhầm dữ liệu | P2 | open | created 2026-12-26 | parent T011 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T044 | AIW 2 — Ghi quy tắc định danh monorepo và worktree, kiểm thử projects và status theo quy tắc đó | P2 | open | created 2026-12-26 | parent T011 | plan ROADMAP.md#ai-engineering-workspace
