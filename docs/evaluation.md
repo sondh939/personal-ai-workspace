@@ -28,6 +28,12 @@ For Dec 21–23, three logged requests contained five skill uses. Daily planning
 
 Temporary checks also covered date boundaries, repeated IDs across dates, multiple requests on one day, corrected grades, historical skill names and rejection of duplicate rows, negative effort and unsupported verdicts. The calculator left its inputs unchanged. These checks validate the aggregation. Real-world coverage depends on which requests are recorded and how carefully each outcome is checked.
 
+## Skill lifecycle checks
+
+On 2026-12-28 all nine internal 0.1.0 definitions passed the local skill-creator validator. A fresh Codex app-server session using a temporary home found nine enabled project skills, matching names and descriptions and no discovery errors. The route checker covered 26 case definitions. Local unit tests passed for the baseline tools (11), project summary CLI (4) and routing comparisons (3).
+
+The CLI fixtures cover static command detection, malformed manifests, symlinks, oversized inputs and missing roots. Routing comparisons use synthetic observations. Hosted CI and independent model activation rates remain unverified. A first measured run is needed before estimating any change in accuracy.
+
 ## Limits and next checks
 
 These are observed runs of natural-language procedures. Wording, resource selection and skill activation can vary by client and session. Recheck discovery in the target client after moving the project. Local Markdown has no lock or transactional writes. If a move is interrupted, inspect both task lists before continuing.

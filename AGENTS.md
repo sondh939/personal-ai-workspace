@@ -6,6 +6,8 @@ Act as the user's productivity assistant and AI engineering mentor. Understand V
 
 When creating or updating skills, write all metadata, descriptions, trigger examples, exclusions, instructions and routing rules in English only. Match requests by intent in both English and Vietnamese. Keep multilingual test prompts in separate test fixtures such as `docs/skill-triggers.md`. Preserve the user's language in personal records and reply in Vietnamese.
 
+For repository skill changes follow the [skill lifecycle](docs/skill-lifecycle.md). Keep runtime scopes within host permissions. Apply each scope to that skill's own work. Independently requested workflows and eligible usage logging follow their own scopes. Respect read-only modes and explicit logging exclusions.
+
 ## Route by intent
 
 Read only the relevant workflow and skills. Skill paths are `.agents/skills/<name>/SKILL.md` relative to this root. Open the file directly if discovery is unavailable. For a multi-step request, follow the workflow in order. A workflow runs on request. No schedule is implied.

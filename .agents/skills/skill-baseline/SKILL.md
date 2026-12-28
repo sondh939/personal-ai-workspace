@@ -1,11 +1,19 @@
 ---
 name: skill-baseline
 description: Record observed skill usage, measure effort, grade verified outcomes and compare per-skill baselines. Use for skill usage frequency, effort per skill or verified success rates. Personal productivity and task estimates belong to other skills.
+metadata:
+  owner: workspace-maintainer
+  version: "0.1.0"
+  status: active
 ---
 
 # Measure skill performance
 
 Work from the project root. Use the requested inclusive local dates, defaulting to the last 30 calendar days including today. Report in Vietnamese. Default to explicitly observed runs and the workspace ledger. Only review local sessions when the user explicitly requests cross-session reconciliation. Never infer activation from files, mentions or installed skills.
+
+## Runtime and permissions
+
+Use local files and bundled Python 3 scripts. Read skill metadata, the selected ledger and only authorized local session data. Limit writes to the requested ledger or reports under `reports/skills/`. Use isolated roots for fixtures. No network.
 
 ## Live measurement
 
@@ -50,3 +58,9 @@ Follow the automatic logging setting in AGENTS.md or an explicit logging request
 4. For a comparison use two named snapshots or run both periods. Compare only like measures with data, show sample sizes and percentage-point changes for rates. Flag different date spans, case mixes or grading criteria. For controlled tests keep inputs, model and criteria fixed across versions. Avoid causal claims and rankings from sparse samples.
 5. Cross-check distinct requests, nonnegative effort, pass ≤ graded ≤ uses and unknown = uses − graded. Spot-check one result against its evidence. Report uncertainty and any unmeasured effort.
 6. Include the command table when available. Command success is successful attempts / attempts. First-pass success is graded uses that passed without observed command failures or retries / graded uses with command tracking. Report coverage against all uses. Recovery medians include only measured values on affected uses. Categories list distinct causes.
+
+## Validation and recovery
+
+Validate request keys and totals. After an uncertain write read the ledger before retrying. Preserve conflicting rows and report missing measurements.
+
+Inspect current state before retrying. Revalidate after each safe, reversible correction (at most three rounds). Stop on denied access, uncertain side effects or unresolved conflicts. Report remaining gaps.

@@ -6,6 +6,14 @@ For behavioral checks, use a fresh isolated copy per case with synthetic records
 
 Pass a JSON file of observed routes, such as `{"D1":"daily-planning","N1":"none"}`, to the same command as its first argument. Report correct routes over observed cases and coverage over all cases. Keep runs with AGENTS.md separate from descriptions-only trials.
 
+## Compare versions
+
+Run `.venv/bin/python tests/skill_routes.py --template` at each revision. Save the output in a separate temporary JSON file. Fill in the actual client, model, revision, mode (`workspace` or `descriptions`) and observed case map. Keep the generated suite fingerprint and skill versions. Use `other` for an unexpected route outside the catalog. Keep test data out of the live ledger.
+
+Run `.venv/bin/python tests/skill_routes.py current.json --previous previous.json` with the actual file paths. Use the same prompts, observed IDs, client, model and mode. The comparison reports correct counts and percentage-point changes by expected entry and overall. Weekly prompts measure the workflow entry. A mismatch in the current run returns a nonzero status. Treat small samples as diagnostic only.
+
+## Cases
+
 | ID | Prompt | Expected entry |
 | --- | --- | --- |
 | D1 | Hôm nay mình nên ưu tiên việc gì? | daily-planning |

@@ -1,6 +1,6 @@
 # Weekly review
 
-Run on request for a week or range. The default is the current ISO week through today.
+Run on request for a week or range. Use the local ISO week from Monday through Sunday by default. Count observed activity only through the earlier of today and the period end. Mark a period ending after today as partial. Keep future plans separate from observed activity.
 
 1. Use `weekly-review` to set dates. Use `task-management` in query mode and read matching daily evidence. Collect unique completions, carry-over and blockers.
 2. Read relevant goals via `memory-management`. Where task IDs indicate a learning plan, use `learning-roadmap` in status mode. Separate this week's gains from overall progress.
