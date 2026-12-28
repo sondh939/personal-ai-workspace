@@ -1,6 +1,6 @@
 ---
 name: knowledge-management
-description: Save, organize, connect, update or retrieve personal Markdown notes from supplied information or a research brief. Use for lưu ghi chú, tìm kiến thức or save this to my knowledge base.
+description: Save, update, link or find personal Markdown notes from supplied material or existing briefs. Use for requests to save a note, connect ideas or find existing notes. Use memory-management for personal preferences and goals, and research-topic for new web research.
 ---
 
 # Maintain notes

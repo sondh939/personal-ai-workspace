@@ -1,6 +1,6 @@
 ---
 name: research-topic
-description: Research a public topic, verify claims using web sources and save a cited Markdown brief. Use for research, investigate, nghiên cứu or tìm hiểu có nguồn. Use knowledge-management for supplied material alone.
+description: Research a public topic, verify claims using web sources and save a cited Markdown brief. Use for source-backed explanations, investigations or fact checks. Use knowledge-management for supplied material alone.
 ---
 
 # Research a topic

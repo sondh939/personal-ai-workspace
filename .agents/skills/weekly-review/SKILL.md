@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Review a calendar week of tasks, goals and learning, identify carry-over and write a weekly report. Use for weekly progress, báo cáo tuần or tổng kết tuần. Daily reviews use the day-close workflow.
+description: Review a calendar week of tasks, goals and learning, identify carry-over and write a weekly report. Use for weekly progress reports or end-of-week reviews. Daily reviews use the day-close workflow.
 ---
 
 # Review one week

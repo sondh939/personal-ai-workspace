@@ -14,6 +14,8 @@ Work in small, observable steps. Keep personal learning plans under `knowledge/`
 
 ## After the MVP
 
+- 2026-12-28 — Refined six skill descriptions and aligned intent routing. Codex discovered all nine local skills with matching metadata. [Trigger cases](docs/skill-triggers.md) track behavioral checks separately.
+
 - 2026-12-26 — Added [skill-baseline](.agents/skills/skill-baseline/SKILL.md) for on-demand usage, effort and verified pass rates. Codex discovered eight skills. [Synthetic checks](docs/evaluation.md#skill-baseline) passed. Live observations are still needed for a representative comparison.
 
 ## AI Engineering Workspace

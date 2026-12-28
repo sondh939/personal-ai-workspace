@@ -1,6 +1,6 @@
 ---
 name: learning-roadmap
-description: Build or check a personalized learning roadmap with practice steps, resources and trackable tasks. Use for a time-boxed study plan, lộ trình học or kiểm tra tiến độ học.
+description: Build or check a personalized study plan with sequenced practice and progress tracking. Use for time-boxed learning plans or progress checks against a roadmap. Use research-topic for a sourced explanation alone and task-management for edits to individual tasks.
 ---
 
 # Plan learning

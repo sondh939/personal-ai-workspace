@@ -1,6 +1,6 @@
 ---
 name: project-summary
-description: Summarize local project evidence for an overview of the stack, architecture and build or test commands (tóm tắt dự án).
+description: Summarize a local repository's stack, architecture and build or test commands from project files. Use for codebase overviews and questions about how this repository is structured or built. Exclude implementation, running tests and general topic research.
 ---
 
 Run `python3 -I "<skill-directory>/scripts/summary.py" "<project-root>"` with the requested root.

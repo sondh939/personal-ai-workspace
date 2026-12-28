@@ -1,6 +1,6 @@
 ---
 name: skill-baseline
-description: Record observed skill usage, measure effort, grade verified outcomes and compare per-skill baselines. Use for skill metrics, baseline skill, tần suất dùng skill, effort từng skill or độ chính xác của skill. Personal productivity and task estimates belong to other skills.
+description: Record observed skill usage, measure effort, grade verified outcomes and compare per-skill baselines. Use for skill usage frequency, effort per skill or verified success rates. Personal productivity and task estimates belong to other skills.
 ---
 
 # Measure skill performance

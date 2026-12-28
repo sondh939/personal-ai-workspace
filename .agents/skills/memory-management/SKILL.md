@@ -1,6 +1,6 @@
 ---
 name: memory-management
-description: Recall or explicitly save the user's profile, durable preferences and short or long term goals across sessions. Use for remember that, ghi nhớ, sở thích or xem mục tiêu.
+description: Recall or explicitly save a profile detail, durable preference or personal goal across sessions. Use for requests to remember a preference or show saved goals. Use knowledge-management for topic notes. One-time constraints apply only to the current request.
 ---
 
 # Manage local memory

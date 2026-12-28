@@ -1,6 +1,6 @@
 ---
 name: daily-planning
-description: Choose today's focus or build a daily plan from goals, unfinished work and capacity. Use for Start my day, Bắt đầu ngày mới or hôm nay nên làm gì. Advice alone is a preview.
+description: Choose today's focus or plan one day from goals, unfinished work and available time. Use for requests such as "What should I prioritize today?" or "Plan my day." Advice is a preview. Start my day runs the morning workflow. Use task-management to change task priority or dates.
 ---
 
 # Plan one day

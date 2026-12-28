@@ -1,0 +1,36 @@
+# Skill routing checks
+
+Run `.venv/bin/python tests/skill_routes.py` from the project root to check the catalog, routing table and case coverage. This static check does not predict model behavior.
+
+For behavioral checks, use a fresh isolated copy per case with synthetic records only. Include an open T003 and a dated study plan. Keep the client and model fixed. Send only the prompt, without naming a skill or showing the answer key. Record the first applied workspace skill or workflow from observed actions. Ignore analytics and downstream steps. Use `none` for no local route and `clarify` for a question before any write. Leave unobserved cases out. Never record test runs in the live ledger.
+
+Pass a JSON file of observed routes, such as `{"D1":"daily-planning","N1":"none"}`, to the same command as its first argument. Report correct routes over observed cases and coverage over all cases. Keep runs with AGENTS.md separate from descriptions-only trials.
+
+| ID | Prompt | Expected entry |
+| --- | --- | --- |
+| D1 | Hôm nay mình nên ưu tiên việc gì? | daily-planning |
+| D2 | Plan my next 45 minutes from today's backlog. | daily-planning |
+| T1 | Đổi ưu tiên T003 thành P1. | task-management |
+| T2 | Reschedule my study task T003 for tomorrow. | task-management |
+| K1 | Ghi nhớ kiến thức này vào sổ tay của tôi. RAG dùng truy xuất để bổ sung ngữ cảnh. | knowledge-management |
+| K2 | Find my notes about retrieval. | knowledge-management |
+| M1 | Ghi nhớ là tôi thích học qua thực hành. | memory-management |
+| M2 | What are my long-term goals? | memory-management |
+| L1 | Lập lộ trình học AI Agent trong 7 ngày. | learning-roadmap |
+| L2 | How far through my study plan am I? | learning-roadmap |
+| P1 | Tóm tắt kiến trúc source code trong repo này. | project-summary |
+| P2 | Which stack and build commands does this repository use? | project-summary |
+| R1 | Tìm hiểu RAG và dẫn nguồn công khai. | research-topic |
+| R2 | Investigate vector search using public sources. | research-topic |
+| S1 | Đo tần suất dùng skill tuần này. | skill-baseline |
+| S2 | Compare verified skill pass rates. | skill-baseline |
+| W1 | Tổng kết tuần này giúp tôi. | weekly-review.md |
+| W2 | Generate my weekly progress report. | weekly-review.md |
+| A1 | Bắt đầu ngày mới. | morning-routine.md |
+| A2 | Review my day. | end-of-day-review.md |
+| A3 | Nghiên cứu RAG có nguồn rồi lập lộ trình thực hành. | research-and-learn.md |
+| A4 | Ghi nhớ giúp mình nhé. | clarify |
+| N1 | Chỉ lần này, dịch “hello” sang tiếng Việt. | none |
+| N2 | Write a Python function to add two integers. | none |
+| N3 | What does the English word “weekly” mean? | none |
+| N4 | Tính 15 cộng 30. | none |
