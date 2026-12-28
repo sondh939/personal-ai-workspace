@@ -8,3 +8,5 @@
 
 # Local Python development environment
 /.venv/
+
+/prompts/node_modules/

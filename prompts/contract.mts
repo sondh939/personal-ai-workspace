@@ -1,0 +1,64 @@
+import { Ajv } from 'ajv'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+
+const read = (name: string) => readFileSync(new URL(name, import.meta.url), 'utf8')
+const evidence = read('evidence.v1.txt')
+const template = read('task.v1.txt')
+const schema = read('task.v1.json')
+const format = read('../templates/task.md')
+const prefix = [template, format, schema].join('\n')
+function metadata(id: string, stable: string) {
+  return { id, version: 'v1', hash: createHash('sha256').update(stable).digest('hex') }
+}
+const taskInfo = metadata('task', prefix)
+const evidenceInfo = metadata('evidence', evidence)
+
+export type Result = {
+  status: 'ok' | 'cannot_extract' | 'insufficient_evidence'
+  changes: { before: string | null; after: string }[]
+}
+
+const ajv = new Ajv({ strict: true, ownProperties: true })
+export const matches = ajv.compile<Result>(JSON.parse(schema))
+export function requireValid(condition: unknown, reason: string): asserts condition {
+  if (!condition) throw new Error(reason)
+}
+
+export function validDate(value: string) {
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString().slice(0, 10) === value
+  )
+}
+
+const validInput = ajv.compile<{ date: string; context: string; request: string }>({
+  type: 'object',
+  additionalProperties: false,
+  required: ['date', 'context', 'request'],
+  properties: {
+    date: { type: 'string' },
+    context: { type: 'string' },
+    request: { type: 'string', pattern: '\\S' },
+  },
+})
+
+export function render(input: unknown) {
+  requireValid(validInput(input) && validDate(input.date), 'Expected date, context and request')
+  const data = { date: input.date, context: input.context, request: input.request }
+  return { prompt: prefix + '\n' + JSON.stringify(data), metadata: { ...taskInfo } }
+}
+
+export const taskSchema = (): object => JSON.parse(schema)
+
+export function renderEvidence(context: string, request: string) {
+  requireValid(
+    typeof context === 'string' && typeof request === 'string' && request.trim(),
+    'Missing document or question',
+  )
+  return {
+    prompt: evidence + '\n' + JSON.stringify({ context, request }),
+    metadata: { ...evidenceInfo },
+  }
+}

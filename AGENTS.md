@@ -8,6 +8,12 @@ When creating or updating skills, write all metadata, descriptions, trigger exam
 
 For repository skill changes follow the [skill lifecycle](docs/skill-lifecycle.md). Keep runtime scopes within host permissions. Apply each scope to that skill's own work. Independently requested workflows and eligible usage logging follow their own scopes. Respect read-only modes and explicit logging exclusions.
 
+## Prompt quality
+
+Keep ordinary requests conversational. Infer the reader and purpose from the request and fit the length to the decision. State material uncertainty and cite supporting evidence for research. Use `unknown` for missing facts, `none` for confirmed absence and `insufficient_evidence` for unsupported conclusions. Preserve each record's optional fields and format.
+
+When creating prompts or reviewing skills, use the [prompt checklist](docs/prompt-engineering.md). Validate machine-readable results against the relevant schema and business rules before use. Stop on an invalid or non-actionable result so downstream work cannot treat it as a decision. Use the task validator in `task-management` for task mutations.
+
 ## Route by intent
 
 Read only the relevant workflow and skills. Skill paths are `.agents/skills/<name>/SKILL.md` relative to this root. Open the file directly if discovery is unavailable. For a multi-step request, follow the workflow in order. A workflow runs on request. No schedule is implied.

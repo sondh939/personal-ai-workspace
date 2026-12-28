@@ -4,6 +4,8 @@ The repository owner acts as `workspace-maintainer` until ownership is reassigne
 
 ## Change checklist
 
+- [ ] Review the [prompt checklist](prompt-engineering.md) for changed instructions and machine-readable outputs. Run `npm --prefix prompts test` when changing the prompt contracts or their consumers.
+
 - [ ] Define the intended request and one similar request that should take another route. Preserve bilingual matching and English instructions.
 - [ ] Document inputs, procedure, output checks, necessary tools, read and write targets, and network use. The host controls permissions. Check scripts and dependencies before use. Use synthetic data for testing.
 - [ ] Check the initial result. Correct only reversible issues and recheck each correction, up to three rounds per operation. Reconcile partial writes before continuing. A denied operation, conflicting data or uncertain side effect ends the affected operation.

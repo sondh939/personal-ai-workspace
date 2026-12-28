@@ -3,7 +3,7 @@ name: research-topic
 description: Research a public topic, verify claims using web sources and save a cited Markdown brief. Use for source-backed explanations, investigations or fact checks. Use knowledge-management for supplied material alone.
 metadata:
   owner: workspace-maintainer
-  version: "0.1.0"
+  version: "0.2.0"
   status: active
 ---
 
@@ -25,6 +25,7 @@ Read supplied material, the note template and relevant briefs. Search only publi
 
 ## Validation and recovery
 
-Verify material claims against opened sources. For missing evidence narrow the claim or mark it unverified. Preserve stronger prior evidence.
+Lead with source-backed findings for the intended reader. Keep the brief proportional to the decision. Verify each material claim against a supporting passage before drawing a conclusion. Cite the source next to the claim. If sources conflict without a reliable resolution or evidence is absent, mark that conclusion `insufficient_evidence` and explain what is missing. Preserve supported findings.
+For missing evidence narrow the claim or mark it unverified. Preserve stronger prior evidence.
 
 Inspect current state before retrying. Revalidate after each safe, reversible correction (at most three rounds). Stop on denied access, uncertain side effects or unresolved conflicts. Report remaining gaps.

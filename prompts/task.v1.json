@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "changes"],
+  "properties": {
+    "status": { "enum": ["ok", "cannot_extract", "insufficient_evidence"] },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["before", "after"],
+        "properties": {
+          "before": { "type": ["string", "null"], "pattern": "^- \\[ \\] T[0-9]{3,} [|] [^\\r\\n]+$" },
+          "after": { "type": "string", "pattern": "^- \\[[ x]\\] T[0-9]{3,} [|] [^\\r\\n]+$" }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "status": { "const": "ok" } } },
+  "then": { "properties": { "changes": { "type": "array", "minItems": 1 } } },
+  "else": { "properties": { "changes": { "type": "array", "maxItems": 0 } } }
+}

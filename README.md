@@ -1,6 +1,8 @@
 # Personal AI Workspace
 
-Open this folder in Codex and describe what you want to do in English or Vietnamese. Codex replies in Vietnamese. Your working data lives in local Markdown. No project installation, database, API key or background service is required. Online research needs web access.
+Open this folder in Codex and describe what you want to do in English or Vietnamese. Codex replies in Vietnamese. Your working data lives in local Markdown. Reading and planning need no database, API key or background service. Online research needs web access.
+
+For validated task changes and local prompt evaluations, use Node.js 22.18+ and run `npm --prefix prompts ci --ignore-scripts --no-audit --no-fund` once from the project root. Check the lists with `node prompts/cli.mts check`. See the [prompt checklist and examples](docs/prompt-engineering.md).
 
 ## First five minutes
 

@@ -51,3 +51,4 @@
 - [ ] T052 | AIW 6 — Phát lại một request có hai skill và một lần thử lại, đối soát số request và token không bị cộng đôi, giữ số liệu thiếu khác 0 | P2 | open | created 2026-12-26 | parent T026 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T053 | AIW 7 — Chốt đầu vào, model, tiêu chí và cách ghi dữ liệu thiếu trước khi so sánh có và không có context trên ba project | P2 | open | created 2026-12-26 | parent T029 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T054 | AIW 8 — Thử cài, nâng cấp và gỡ gói cục bộ trong thư mục thử, đối chiếu dữ liệu và cấu hình có sẵn trước sau, không phát hành | P2 | open | created 2026-12-26 | parent T036 | plan ROADMAP.md#ai-engineering-workspace
+- [ ] T059 | AIW 7 — Xây dựng bộ tình huống đánh giá prompt và thử các mức reasoning effort theo từng luồng trên cùng dữ liệu khi công cụ hỗ trợ | P2 | doing | created 2026-12-28 | parent T029 | plan ROADMAP.md#ai-engineering-workspace

@@ -3,7 +3,7 @@ name: task-management
 description: Create, list, reschedule, reprioritize, block, estimate or complete personal backlog tasks, including learning tasks. Use for task status, adding work, changing a task priority or marking a task complete. Use daily-planning to choose today's focus and learning-roadmap to design a study plan.
 metadata:
   owner: workspace-maintainer
-  version: "0.1.0"
+  version: "1.0.0"
   status: active
 ---
 
@@ -13,7 +13,7 @@ Input is an action with an ID or a title, plus optional dates, priority, goal an
 
 ## Runtime and permissions
 
-Read the task template and relevant task records. Write only `tasks/backlog.md`, `tasks/completed.md` and affected references in `tasks/today.md`. No network.
+Read the task template and relevant task records. For mutations use the local Node.js task checker in `prompts/` and its schema when available. It reads the two task lists and only writes them on explicit apply. Write only `tasks/backlog.md`, `tasks/completed.md` and affected references in `tasks/today.md`. No network.
 
 ## Procedure
 
@@ -25,6 +25,10 @@ Read the task template and relevant task records. Write only `tasks/backlog.md`,
 
 ## Validation and recovery
 
-Prepare related edits together and check unique IDs before writing. After a partial move compare both lists and the plan with the original rows. Complete only verified missing edits. Stop on conflicting user changes.
+Prepare related edits together and check unique IDs before writing. Review the requested change against the exact source rows. For each authorized batch, pass one JSON object on stdin to `node prompts/cli.mts preview` from the workspace root. Use the [task contract](../../../prompts/task.v1.json) with status `ok` and changes containing exact `before` and `after` Markdown rows. Use null for a new row's prior value. For missing required facts use `cannot_extract` with no changes and clarify. Omit unknown optional values.
+
+After successful preview, apply the same reviewed input with `node prompts/cli.mts apply` only on an explicit mutation request. Check the affected rows and `node prompts/cli.mts check` afterwards. Handle today's references separately under step 4. Never bypass a failed check. If the checker is unavailable, keep read-only queries available and report the [local setup](../../../docs/prompt-engineering.md) needed for validated writes. Do not install dependencies during task management.
+
+After a partial move compare both lists and the plan with the original rows. Complete only verified missing edits. Stop on conflicting user changes.
 
 Inspect current state before retrying. Revalidate after each safe, reversible correction (at most three rounds). Stop on denied access, uncertain side effects or unresolved conflicts. Report remaining gaps.

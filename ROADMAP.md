@@ -24,7 +24,7 @@ Work in small, observable steps. Keep personal learning plans under `knowledge/`
 
 Approved scope on 2026-12-26. Follow phases in order. Task IDs refer to the local backlog and completed records. Keep the personal MVP available throughout the migration.
 
-Track progress against the 36 parent tasks. Run T037–T054 with their linked parents in the relevant phase. Check both task files for child records before closing a parent. A completed subtask alone does not establish that the parent meets its exit criteria.
+Track progress against the 36 parent tasks. Run T037–T059 with their linked parents in the relevant phase. Check both task files for child records before closing a parent. A completed subtask alone does not establish that the parent meets its exit criteria.
 
 Scan user and project skill directories and local AI clients read-only before testing. Treat discovery and successful invocation as separate results. Start with one usable client. Add another only for a specific comparison. Record deferred checks and their reasons, keep deferred tasks open and revisit after a rescan. Missing clients do not block independent work or count as passes or failures. Never install a missing client as part of discovery.
 
@@ -43,6 +43,23 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 | 8. Distribution | T033–T036 | Install from a local npm tarball in a clean environment, upgrade and uninstall without losing user data. External publication needs separate approval. |
 
 2026-12-26 — [Phase 0 completed](docs/aiw-phase-0.md) on Codex with two synthetic examples. Tracking was off. Enabled logging remains unverified.
+
+### Prompt engineering acceptance criteria
+
+On 2026-12-28 the owner prioritized T055–T059 ahead of the remaining phases. These subtasks count toward their linked parents. Retain the phase order for all other work and apply the checks below alongside the original exit checks. Use the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md) for status.
+
+The [local prompt checks](docs/prompt-engineering.md) cover task validation and offline scoring. The [eight evaluation cases](evaluations/cases.json) support testing two routes. A simulated sweep verifies the comparison procedure. A live sweep needs a client with selectable effort levels on the same model. Defer provider-specific claims about caching, strict generation and reasoning until measured.
+
+| Phase | Related tasks | Additional exit check |
+| --- | --- | --- |
+| 1. Core extraction | T005 → T055, T006, T007 → T056, T008 | Review a sample skill against a checklist covering reader, purpose, length, reasons for constraints, plain language without emphatic capitals, and explicit missing values. Define versioned prompt files and shared JSON Schemas for machine-readable results. Test valid, invalid and `cannot_extract` examples against the contracts. |
+| 2. CLI foundation | T009, T012 | Have the TypeScript CLI detect missing templates, versions and schema references. For prompts AIW renders, reject missing variables and escape user values for the destination format. Test that user text containing template syntax stays literal. |
+| 3. Tool adapters | T013–T016 | Record support for strict structured outputs or tool schemas, reasoning effort and cache metrics per selected client. Use strict schemas where available. Require local validation before consuming machine-readable results on every path, including manual imports. |
+| 4. Project context | T018, T020 | Compare two rendered prompts with different inputs. Keep the shared prefix stable across role, instructions, shared context and examples. Put variable input and output requirements afterward. For long documents, place the document before the final question. Mark missing facts as unknown and verify project isolation. |
+| 5. Research and planning | T021, T023 → T057, T024 | Cite evidence for material claims and return `insufficient_evidence` for unsupported conclusions. Before downstream use, check schema, ranges and business rules in code. Verify invalid or incomplete extractions cannot trigger writes. Test the task validator on isolated copies of existing records, preserving optional fields, IDs, links and history. |
+| 6. AI analytics | T025, T026, T027 → T058, T028 | With tracking enabled, record template ID, version and template hash for each AIW-rendered model call. Exclude prompt contents and user input. Report schema validity, unsupported claims, abstention and accuracy with denominators and coverage. Show unavailable measurements as unknown and verify tracking off produces no events. |
+| 7. Evaluation | T029 → T059, T030–T032 | Compare prompt versions on fixed cases including missing and conflicting evidence. Separately sweep supported reasoning levels per route with the same model and inputs. Justify choices using accuracy, abstention, latency and tokens. Report cache reuse only when measured. Use concise evidence and decision summaries for audits. |
+| 8. Distribution | T033–T036 | Verify a clean local install resolves packaged templates and schemas from another project root. Check upgrades preserve user overrides and the package excludes personal inputs and logs. |
 
 ## Later, only with evidence
 

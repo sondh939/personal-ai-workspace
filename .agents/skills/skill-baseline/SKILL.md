@@ -3,7 +3,7 @@ name: skill-baseline
 description: Record observed skill usage, measure effort, grade verified outcomes and compare per-skill baselines. Use for skill usage frequency, effort per skill or verified success rates. Personal productivity and task estimates belong to other skills.
 metadata:
   owner: workspace-maintainer
-  version: "0.1.0"
+  version: "0.2.0"
   status: active
 ---
 
@@ -13,7 +13,7 @@ Work from the project root. Use the requested inclusive local dates, defaulting 
 
 ## Runtime and permissions
 
-Use local files and bundled Python 3 scripts. Read skill metadata, the selected ledger and only authorized local session data. Limit writes to the requested ledger or reports under `reports/skills/`. Use isolated roots for fixtures. No network.
+Use local files and bundled Python 3 scripts. For explicitly requested prompt evaluations, read only the supplied observations and local synthetic cases, and run the offline Node.js scorer in `prompts/`. Read skill metadata, the selected ledger and only authorized local session data. Limit writes to the requested ledger or reports under `reports/skills/`. Use isolated roots for fixtures. No network.
 
 ## Live measurement
 
@@ -49,6 +49,10 @@ Follow the automatic logging setting in AGENTS.md or an explicit logging request
 5. From the workspace root run `python3 -B .agents/skills/skill-baseline/scripts/record.py YYYY-MM-DD R001 --entry SKILL CALLS SECONDS TOKENS VERDICT 'EVIDENCE'` with actual values. Repeat the six-value `--entry` option for each additional skill. The helper initializes missing ledgers and validates the whole batch. Re-read the saved rows. Report any recording failure separately from the work outcome. Never retry a conflicting ID as a new request without checking the original.
 
 6. For each fully tracked skill append `--commands SKILL ATTEMPTS FAILED RETRIES RECOVERY_SECONDS RECOVERY_TOKENS CATEGORIES` to the same record command. Use comma-separated unique categories, or `-` without failures. Example for a recovered run: `--commands task-management 3 1 1 2.5 840 validation`. For two successful attempts use `--commands task-management 2 0 0 - - -`. The first extended write adds columns with missing values for old rows. Never infer zero failures from a pass.
+
+## Evaluate prompt outputs
+
+For supplied prompt evaluation runs, follow the [evaluation protocol](../../../docs/prompt-engineering.md#evaluation). Check local dependencies first. Run `node prompts/evaluate.mts` with the JSON array on stdin. Report per-route counts, accuracy, abstention, schema validity, unsupported claims and coverage together. Separate synthetic and live samples. If no suitable observations exist, report the gap. Keep model output and test cases out of the live ledger. Do not infer claim support from a skill verdict.
 
 ## Report or compare
 
