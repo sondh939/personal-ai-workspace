@@ -1,0 +1,4 @@
+[mcp_servers.aiw_tasks]
+command = "node"
+args = ["prompts/task-mcp.mts"]
+enabled_tools = ["get_task_status", "list_tasks", "search_tasks"]

@@ -53,7 +53,8 @@ function parse(line: string, completed: boolean) {
     check(meta.has('plan') && meta.has('acceptance'), 'Expected plan and acceptance')
   }
   const notes = extra.filter((v) => !meta.has(v.split(' ')[0]))
-  return { line, id, n, state, depends, created, title, extra, notes, parent: meta.get('parent'), completed }
+  return { line, id, n, state, depends, created, title, priority, scheduled: meta.get('scheduled'),
+    due: meta.get('due'), extra, notes, parent: meta.get('parent'), completed }
 }
 
 type Files = { backlog: string; completed: string }

@@ -18,6 +18,8 @@ Start a fresh Codex session at the repository root after adding the project inst
 
 For a practice run with zero personal changes, start with the [sample week](examples/README.md). The [Vietnamese learning guide](docs/learning.md) explains the ideas behind each step.
 
+To look up real tasks through Codex, follow the [AIW Task MCP guide](docs/aiw-task-mcp.md). Try `node prompts/check-task-mcp.mts T070` from this folder. For a separate exercise with two fictional issues, follow the [Issue Search walkthrough](issue-search-mcp/README.md).
+
 ## What to ask
 
 | Intent | English | Vietnamese |

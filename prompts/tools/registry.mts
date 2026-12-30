@@ -61,7 +61,9 @@ const create: Tool = {
   },
 }
 
-export function registry(tools: Tool[] = [status, list, create]) {
+export const taskReads = [status, list] as const
+
+export function registry(tools: Tool[] = [...taskReads, create]) {
   const ajv = new Ajv({ strict: true, ownProperties: true })
   function compile(tool: Tool) {
     return { ...tool, input: ajv.compile<Record<string, unknown>>(tool.inputSchema),

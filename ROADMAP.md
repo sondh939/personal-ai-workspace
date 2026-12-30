@@ -8,7 +8,7 @@ Work in small, observable steps. Keep personal learning plans under `knowledge/`
 | 2. Foundation | Agent instructions, private files, templates and samples | Open a clean workspace and check Git exclusions | Done |
 | 3. Skills | Seven targeted local skills | Validate metadata, ask Codex to enumerate skills, exercise triggers | Passed |
 | 4. Workflows | Morning, research, day close and week close | Replay each with isolated sample data | Passed |
-| 5. MCP | Decide whether a server earns its permissions | Inventory existing servers and document a read-only trial | Reviewed, connections deferred |
+| 5. MCP | Decide whether a server earns its permissions | Inventory existing servers and document a read-only trial | [Local AIW task reads verified](docs/aiw-task-mcp.md), external connections deferred |
 | 6. Optional delegation | Compare a solo run with independent agents | Inspect their outputs for agreement and side effects | Trial complete |
 | 7. Evaluation | [Test notes](docs/evaluation.md) and [user guide](README.md) | Review duplicates, dates, empty inputs, privacy and links | MVP verified 2026-12-26 |
 
@@ -72,6 +72,8 @@ The [local prompt checks](docs/prompt-engineering.md) cover task validation and 
 | 8. Distribution | T033–T036 | Verify a clean local install resolves packaged templates and schemas from another project root. Check upgrades preserve user overrides and the package excludes personal inputs and logs. |
 
 ### Task tool calling
+
+2026-12-30 — [Read-only task MCP](docs/aiw-task-mcp.md) extends the Phase 5 executor. A local Codex app-server session discovered and called all three tools and read a task resource. Automatic tool selection from a natural-language prompt remains unverified. This extension leaves the Phase 6 analytics work separate.
 
 [Implementation and trial results](docs/aiw-task-tools.md) for Phase 5, T023, 2026-12-30. Keep existing phase priorities and the [Codex proposal routes](docs/aiw-codex.md) unchanged. Track status in the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md).
 
