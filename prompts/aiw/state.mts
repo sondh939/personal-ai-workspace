@@ -42,7 +42,7 @@ function checkHome(root: string, create = false, registering = false) {
   return home
 }
 
-function read(file: string): unknown {
+export function read(file: string): unknown {
   const info = lstatSync(file, { throwIfNoEntry: false })
   if (!info) return undefined
   if (!info.isFile() || info.nlink !== 1) throw new Error('Expected local state file')
@@ -53,7 +53,7 @@ function read(file: string): unknown {
   }
 }
 
-function writeNew(path: string, value: unknown) {
+export function writeNew(path: string, value: unknown) {
   writeFileSync(path, JSON.stringify(value, null, 2) + '\n', { flag: 'wx', mode: 0o600, flush: true })
 }
 
@@ -130,11 +130,12 @@ export function status(root: string) {
   return { root, status: rows.some(row => row.project.root === root) ? 'replaced' : 'unregistered' }
 }
 
-export function init(root: string, relocate?: string) {
+export function init(root: string, relocate?: string, preview = false) {
   const home = checkHome(root, false, true)
   const file = join(home, 'projects.json')
   const lock = file + '.lock'
-  writeNew(lock, process.pid)
+  if (preview) checkRegistry(root)
+  else writeNew(lock, process.pid)
   try {
     const rows = registry()
     const key = identity(root)
@@ -146,14 +147,18 @@ export function init(root: string, relocate?: string) {
       throw new Error('Registered path reused. Reconcile the previous project first')
     }
     if (prior) {
-      if (prior.project.root === root && prior.key === key) return prior.project
+      if (prior.project.root === root && prior.key === key) {
+        return preview ? { action: 'reuse', ...prior.project } : prior.project
+      }
       if (identity(prior.project.root) === prior.key ||
           (!same && lstatSync(prior.project.root, { throwIfNoEntry: false }))) {
         throw new Error('Previous project path still exists')
       }
+      if (preview) return { action: 'move', root, id: prior.project.id }
       prior.key = key
       prior.project = projectV1({ ...prior.project, root })
     } else {
+      if (preview) return { action: 'register', root }
       rows.push({ project: projectV1({ version: 1, id: randomUUID(), root, tracking: false }), key })
     }
     const temp = join(home, randomUUID() + '.tmp')
@@ -161,6 +166,6 @@ export function init(root: string, relocate?: string) {
     renameSync(temp, file)
     return registry().find(row => row.key === key)!.project
   } finally {
-    unlinkSync(lock)
+    if (!preview) unlinkSync(lock)
   }
 }

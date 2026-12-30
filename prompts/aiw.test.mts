@@ -401,3 +401,89 @@ test('manual task example works outside the toolkit without any available client
   assert.ok(!existsSync(completed))
   assert.equal(call(root, 'check', 0, undefined, checker).tasks, 1)
 })
+
+test('registration preview and project snapshot leave the sample Git tree clean', t => {
+  const { root, state, call, base } = fixture(t)
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' })
+  git('init', '-q')
+  writeFileSync(join(root, 'README.md'), 'Single CLI. Prefer named exports.')
+  writeFileSync(join(root, 'package.json'), '{"scripts":{"test":"node --test"}}')
+  git('add', '.')
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false',
+    'commit', '-qm', 'fixture')
+  call(root, 'setup')
+  const tree = () => readdirSync(base, { recursive: true }).sort()
+  const before = tree()
+  assert.deepEqual(call(root, 'init --preview'), { action: 'register', root })
+  assert.deepEqual(tree(), before)
+  const { id } = call(root, 'init')
+  const registry = read(join(state, 'projects.json'))
+  assert.equal(call(root, 'init --preview').id, id)
+  assert.equal(read(join(state, 'projects.json')), registry)
+  assert.equal(call(root, 'status').project.id, id)
+  const data = {
+    architecture: { value: 'Single CLI', sources: ['README.md'] },
+    conventions: { value: 'Prefer named exports', sources: ['README.md'] },
+    tests: { value: 'npm test (unverified)', sources: ['package.json'] },
+    unknowns: ['Supported operating systems?'],
+  }
+  const registered = tree()
+  call(root, 'memory preview project', 0, data)
+  call(root, 'memory save project', 1, { ...data, extra: true })
+  for (const source of ['../README.md', 'missing.md', '/etc/hosts']) {
+    call(root, 'memory save project', 1, { ...data, tests: { value: 'command', sources: [source] } })
+  }
+  assert.deepEqual(tree(), registered)
+  const saved = call(root, 'memory save project', 0, data)
+  assert.equal(saved.file, join(state, 'projects', id, 'project.json'))
+  const snapshot = call(root, 'memory get project').record.data
+  assert.deepEqual(snapshot, data)
+  const inputs = [
+    { context: JSON.stringify(snapshot), request: 'Which test command is declared?' },
+    { context: JSON.stringify({ ...snapshot, tests: { value: 'unknown', sources: [] } }), request: 'What is unknown?' },
+  ]
+  const prefixes = inputs.map(input => {
+    const { prompt } = call(root, 'render evidence', 0, input)
+    const split = prompt.lastIndexOf('\n')
+    assert.ok(split > 0)
+    assert.equal(prompt.slice(split + 1), JSON.stringify(input))
+    return prompt.slice(0, split)
+  })
+  assert.equal(prefixes[0], prefixes[1])
+  assert.equal(call(root, 'memory save project', 0, data).changed, false)
+  assert.equal(git('status', '--porcelain'), '')
+})
+
+test('storage choice isolates projects and tasks and keeps personal memory external', t => {
+  const { base, state, root, call } = fixture(t)
+  const other = folder(join(base, 'other'))
+  call(root, 'setup')
+  const { id } = call(root, 'init')
+  call(other, 'init')
+  const local = ' --storage repository'
+  const note = { note: 'private' }
+  call(root, 'memory save personal', 0, note)
+  call(root, 'memory save personal' + local, 1, note)
+  assert.deepEqual(call(other, 'memory get personal').record.data, note)
+  call(root, 'memory save task T017', 0, { note: 'external' })
+  assert.deepEqual(readdirSync(root), [])
+  const external = readdirSync(state, { recursive: true })
+  const unknown = { value: 'unknown', sources: [] }
+  const data = { architecture: unknown, conventions: unknown, tests: unknown, unknowns: ['Test runner?'] }
+  call(root, 'memory save project' + local, 0, data)
+  const saved = call(root, 'memory save task T017' + local, 0, { note: 'local' })
+  assert.equal(saved.file, join(root, '.ai', id, 'tasks', 'T017.json'))
+  assert.deepEqual(readdirSync(state, { recursive: true }), external)
+  assert.equal(call(root, 'memory get task T017').record.data.note, 'external')
+  assert.equal(call(root, 'memory get task T018' + local).record, null)
+  assert.equal(call(other, 'memory get task T017').record, null)
+  assert.equal(call(root, 'memory get project').record, null)
+  assert.deepEqual(call(root, 'memory get project' + local).record.data, data)
+  const file = join(state, 'config.json')
+  writeFileSync(file, JSON.stringify({ ...JSON.parse(read(file)), storage: 'repository' }))
+  assert.equal(call(root, 'memory get task T017').record.data.note, 'local')
+  assert.equal(call(root, 'memory get personal').record.data.note, 'private')
+  symlinkSync(root, join(other, '.ai'))
+  assert.match(call(other, 'memory save project', 1, data), /Unsafe/)
+  call(root, 'memory save task ../bad', 1, note)
+})

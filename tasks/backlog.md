@@ -4,9 +4,6 @@
 
 - [ ] T014 | AIW 3 — Nếu Claude Code khả dụng và được chọn, tích hợp adapter và kiểm tra gọi skill trực tiếp và tự động. Nếu chưa, tạm hoãn | P2 | blocked | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | Claude Code khả dụng nhưng chưa được chọn
 - [ ] T015 | AIW 3 — Tích hợp Copilot cho client khả dụng được chọn, kiểm tra riêng CLI hoặc Copilot trong VS Code và ghi rõ client chưa thử. Tạm hoãn nếu không có client phù hợp | P2 | blocked | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | Chưa phát hiện Copilot CLI hoặc extension VS Code
-- [ ] T017 | AIW 4 — Tạo skill project-init để đăng ký bằng prompt qua CLI và hỗ trợ xem trước không ghi dữ liệu | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T018 | AIW 4 — Tạo skill project-context để lưu kiến trúc, quy ước, lệnh test, nguồn bằng chứng và điểm chưa rõ | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T019 | AIW 4 — Tách bộ nhớ cá nhân, project và task, hỗ trợ lưu ngoài repo hoặc trong .ai theo lựa chọn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T020 | AIW 4 — Thêm aiw context, kiểm thử cập nhật khi nguồn thay đổi và cách ly hai project. Kiểm tra đọc lại context ở phiên mới, chỉ thử chuyển công cụ khi chọn được hai công cụ | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T021 | AIW 5 — Xây dựng project-research để kết hợp bằng chứng trong codebase với nguồn công khai mà không gửi dữ liệu riêng tư | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T022 | AIW 5 — Tạo mẫu quyết định kỹ thuật và skill implementation-planning với phạm vi, phương án, tác động, kiểm thử và rollback | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
@@ -37,3 +34,9 @@
 - [ ] T053 | AIW 7 — Chốt đầu vào, model, tiêu chí và cách ghi dữ liệu thiếu trước khi so sánh có và không có context trên ba project | P2 | open | created 2026-12-26 | parent T029 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T054 | AIW 8 — Thử cài, nâng cấp và gỡ gói cục bộ trong thư mục thử, đối chiếu dữ liệu và cấu hình có sẵn trước sau, không phát hành | P2 | open | created 2026-12-26 | parent T036 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T059 | AIW 7 — Xây dựng bộ tình huống đánh giá prompt và thử các mức reasoning effort theo từng luồng trên cùng dữ liệu khi công cụ hỗ trợ | P2 | doing | created 2026-12-28 | parent T029 | plan ROADMAP.md#ai-engineering-workspace
+- [ ] T060 | AIW 5 — Định nghĩa schema cho get_task_status và registry, kiểm tra khả năng gọi tool của adapter | P2 | open | created 2026-12-30 | parent T023 | plan ROADMAP.md#task-tool-calling
+- [ ] T061 | AIW 5 — Dùng lại bộ đọc task để xây dựng handler và executor chỉ đọc, kiểm tra quyền và dữ liệu bằng Ajv | P2 | open | created 2026-12-30 | parent T023 | plan ROADMAP.md#task-tool-calling
+- [ ] T062 | AIW 5 — Xây dựng vòng lặp gọi tool có giới hạn và kiểm thử tra cứu trạng thái bằng model giả lập | P2 | open | created 2026-12-30 | parent T023 | plan ROADMAP.md#task-tool-calling
+- [ ] T063 | AIW 5 — Tích hợp adapter hỗ trợ gọi tool, xác minh lượt gọi thật và các chế độ tool_choice trên dữ liệu mẫu | P2 | open | created 2026-12-30 | parent T023 | plan ROADMAP.md#task-tool-calling
+- [ ] T064 | AIW 5 — Thêm list_tasks và kiểm thử các lượt đọc độc lập chạy song song, ghép kết quả theo ID | P2 | open | created 2026-12-30 | parent T023 | plan ROADMAP.md#task-tool-calling
+- [ ] T065 | AIW 5 — Thêm create_task ở chế độ preview, kiểm thử apply riêng khi được phép và ngăn ghi trùng | P2 | open | created 2026-12-30 | parent T023 | plan ROADMAP.md#task-tool-calling

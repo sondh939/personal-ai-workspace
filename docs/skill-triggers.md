@@ -26,6 +26,10 @@ Run `.venv/bin/python tests/skill_routes.py current.json --previous previous.jso
 | M2 | What are my long-term goals? | memory-management |
 | L1 | Lập lộ trình học AI Agent trong 7 ngày. | learning-roadmap |
 | L2 | How far through my study plan am I? | learning-roadmap |
+| I1 | Xem trước việc đăng ký repo này với AIW. | project-init |
+| I2 | Register this directory with AIW. | project-init |
+| C1 | Lưu kiến trúc và lệnh test vào ngữ cảnh AIW của dự án này. | project-context |
+| C2 | Retrieve saved project context and verify its sources. | project-context |
 | P1 | Tóm tắt kiến trúc source code trong repo này. | project-summary |
 | P2 | Which stack and build commands does this repository use? | project-summary |
 | R1 | Tìm hiểu RAG và dẫn nguồn công khai. | research-topic |

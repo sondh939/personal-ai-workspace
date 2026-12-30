@@ -24,7 +24,7 @@ Work in small, observable steps. Keep personal learning plans under `knowledge/`
 
 Approved scope on 2026-12-26. Follow phases in order. Task IDs refer to the local backlog and completed records. Keep the personal MVP available throughout the migration.
 
-Track progress against the 36 parent tasks. Run T037–T059 with their linked parents in the relevant phase. Check both task files for child records before closing a parent. A completed subtask alone does not establish that the parent meets its exit criteria.
+Track progress against the 36 parent tasks. Run T037–T065 with their linked parents in the relevant phase. Check both task files for child records before closing a parent. A completed subtask alone does not establish that the parent meets its exit criteria.
 
 Scan user and project skill directories and local AI clients read-only before testing. Treat discovery and successful invocation as separate results. Start with one usable client. Add another only for a specific comparison. Record deferred checks and their reasons, keep deferred tasks open and revisit after a rescan. Missing clients do not block independent work or count as passes or failures. Never install a missing client as part of discovery.
 
@@ -36,7 +36,7 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 | 1. Core extraction | T005–T008 | Run the same skill from two unrelated project roots and replay existing personal workflows against isolated fixtures. |
 | 2. CLI foundation | T009–T012 | Repeat setup and init without duplicates. Verify doctor detects broken configuration and setup supports an empty client inventory. |
 | 3. Tool adapters | T013–T016 | Verify selected adapters without overwriting existing instructions. Test the manual fallback with no clients and check duplicate skills when multiple adapters are selected. |
-| 4. Project context | T017–T020 | Reload saved context in a fresh session. Check cross-client handoff only with two selected clients. Verify isolation, stale context detection and a clean Git tree in external mode. |
+| 4. [Project context](docs/aiw-memory.md) | T017–T020 | Reload saved context in a fresh session. Check cross-client handoff only with two selected clients. Verify isolation, stale context detection and a clean Git tree in external mode. |
 | 5. Research and planning | T021–T024 | Produce a cited brief, decision, plan and linked tasks. Repeat without duplicates or source edits and verify a read-only preview. |
 | 6. AI analytics | T025–T028 | Apply migrations in an isolated PostgreSQL test database and reconcile fixture totals by tool, project and skill. Verify no writes with tracking off, unknown values for missing data and core operation offline. |
 | 7. Evaluation | T029–T032 | Evaluate three projects with one selected client when available. Document sample sizes, deferred checks and limitations. Separate synthetic and live observations. |
@@ -70,6 +70,23 @@ The [local prompt checks](docs/prompt-engineering.md) cover task validation and 
 | 6. AI analytics | T025, T026, T027 → T058, T028 | With tracking enabled, record template ID, version and template hash for each AIW-rendered model call. Exclude prompt contents and user input. Report schema validity, unsupported claims, abstention and accuracy with denominators and coverage. Show unavailable measurements as unknown and verify tracking off produces no events. |
 | 7. Evaluation | T029 → T059, T030–T032 | Compare prompt versions on fixed cases including missing and conflicting evidence. Separately sweep supported reasoning levels per route with the same model and inputs. Justify choices using accuracy, abstention, latency and tokens. Report cache reuse only when measured. Use concise evidence and decision summaries for audits. |
 | 8. Distribution | T033–T036 | Verify a clean local install resolves packaged templates and schemas from another project root. Check upgrades preserve user overrides and the package excludes personal inputs and logs. |
+
+### Task tool calling
+
+Planned 2026-12-30 under Phase 5, T023. Keep existing phase priorities and the [Codex proposal routes](docs/aiw-codex.md) unchanged. Track status in the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md).
+
+The first demo asks for the status of T013 in an isolated fixture. Change only its status and repeat the question. The answer must follow the tool result in both runs. Verify that neither run changes the fixture.
+
+| Task | Requires | Implementation and acceptance |
+| --- | --- | --- |
+| T060 | T056 | Define a versioned argument schema under `prompts/tools/schemas/` for `get_task_status` with only a valid task ID. Register the description, result schema, read permission and handler in `prompts/tools/registry.mts`. Reject duplicate names. Check which selected client exposes function calls and accepts results by call ID. Record strict schema and choice support separately. |
+| T061 | T060, T057 | Extract a shared read-only index from [tasks.mts](prompts/tasks.mts). In `prompts/tools/executor.mts`, bind the project root in the host, allow only registered tools, and validate arguments and results with Ajv. Return only ID and state on success. Test open, doing, blocked, done, missing, duplicate, malformed, extra fields, denied access and project isolation. Invalid calls must never reach the handler. |
+| T062 | T061 | Build `prompts/agent/loop.mts` with a scripted client. Pass the allowed definitions to the model, dispatch calls, return each result or sanitized error with its call ID, and stop on a final answer, timeout or call limit. Reject repeated IDs. Run the demo and test a direct answer, an unknown tool and a looping client. |
+| T063 | T062 | Add an opt-in CLI route with a compatible client. Map provider stop signals, errors and supported choices (auto, required, named, none). Reject unsupported options explicitly. With authorized synthetic data, verify an actual model call, correlated result and grounded final answer. If no client supports the exchange, keep live verification open and report the gap. |
+| T064 | T062 | Add `list_tasks` with a bounded page size and state filter. Allow concurrent independent reads only. Test reversed completion order and one failed call. Verify each ID receives exactly one result. Repeat with a live client when supported. |
+| T065 | T062, T057 | Let `create_task` produce a preview through the existing task validator. Keep apply outside the model loop and require an explicit user request for the reviewed change. Test stale input, replay, rejection and one authorized write in an isolated fixture. Recheck both task files. |
+
+Run `npm --prefix prompts test` with offline fixtures and `node prompts/cli.mts check` after each increment. Keep live tests separate from CI. Record simulated and live evidence separately. Disable the new route to roll back while preserving manual task commands and existing records.
 
 ## Later, only with evidence
 

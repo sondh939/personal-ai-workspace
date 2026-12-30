@@ -28,6 +28,8 @@ Read only the relevant workflow and skills. Skill paths are `.agents/skills/<nam
 | Research a public topic with sources | `research-topic` |
 | Save, connect or find topic notes | `knowledge-management` |
 | Build a study plan or check learning progress | `learning-roadmap` |
+| Register a project with AIW or preview registration | `project-init` |
+| Save or retrieve evidence-backed AIW project context | `project-context` |
 | Explain a local repo's stack, architecture, build or tests | `project-summary` for read-only summaries |
 | Research and learn | [Research and learn](workflows/research-and-learn.md) |
 | Review my day | [Day close](workflows/end-of-day-review.md) |

@@ -8,7 +8,8 @@ const help = `Usage: aiw <command>
   tools [--all]             List available tools or show all discovery results
   skills [--all]            List available skills or show all scanned directories
   setup [--tools ID,ID]     Create external config (manual by default)
-  init [--relocate ID]      Register this project or update its path
+  init [--preview] [--relocate ID]  Register this project or update its path
+  memory get|preview|save project|personal|task [ID] [--storage external|repository]
   projects                  List registered projects
   status                    Show current project and configuration
   doctor                    Check local state, clients and prompt assets
@@ -62,9 +63,18 @@ async function main([command, ...args]: string[]) {
     const available = clients.filter(client => client.status === 'available').map(client => client.id)
     return { ...setup(root, args[1]?.split(',') ?? [], available), available, home: storage() }
   }
-  if (command === 'init' && (!args.length || (args.length === 2 && args[0] === '--relocate' && args[1]))) {
+  if (command === 'memory') {
+    const { memory } = await import('./aiw/memory.mts')
+    return memory(root, args)
+  }
+  if (command === 'init') {
+    const preview = args[0] === '--preview'
+    if (preview) args.shift()
+    if (args.length && !(args.length === 2 && args[0] === '--relocate' && args[1])) {
+      throw new Error('Invalid init arguments')
+    }
     config(root)
-    return init(root, args[1])
+    return init(root, args[1], preview)
   }
   if (command === 'run' && args.length === 2 && args[0] === 'codex' && ['task', 'evidence'].includes(args[1])) {
     const { codex } = await import('./aiw/codex.mts')

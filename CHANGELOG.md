@@ -1,5 +1,11 @@
 # Skill changelog
 
+## Unreleased — 2026-12-30
+
+- Daily-planning 0.2.0 reads the optional [AIW verification register](docs/aiw-verification.md) and surfaces relevant checks during planning. No migration or routing change. Restore 0.1.0 from d6b7a89 to disable reminders while preserving the register.
+
+- Project-init and project-context 0.1.0 add registration previews and [scoped memory](docs/aiw-memory.md). Existing registries need no migration. To roll back, revert these routes, skills and CLI changes together to the implementation at d6b7a89. Preserve user records and snapshots.
+
 ## Unreleased — 2026-12-28
 
 - Task-management 1.1.0 resolves checker and template paths from the toolkit while keeping task data in the selected project. Existing local calls remain valid. Restore the skill and checker together from `aea9d2b` for rollback. Routing is unchanged.
