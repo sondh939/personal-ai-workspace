@@ -12,6 +12,12 @@ The [loop](../prompts/agent/loop.mts) accepts a host and client. It limits calls
 
 Keep apply outside the loop. On an explicit request for the reviewed change, preview the exact batch again, check both lists and apply with the [manual validator](prompt-engineering.md#worked-review-of-task-management). Reject changed IDs or replay. Existing Codex proposal routes remain unchanged.
 
+## Active title matching (Level 1)
+
+`create_task` compares titles while scanning for the next ID. It applies Unicode NFC, trims and collapses whitespace, and lowercases the comparison key. Priority is ignored. Accents and punctuation remain significant. An existing `open`, `doing` or `blocked` match returns `{"id":"<call ID>","error":"duplicate_active_title"}` without generating a proposal. Report the conflict and stop retrying. No extra lookup or model call is needed. Completed tasks can recur.
+
+Preview and apply check the final batch again. Each new plain row (no fields after the creation date) must have a distinct title among all active rows, including rows with metadata. This allows completing an old task and adding its next occurrence together. Manual additions with extra fields, edits and historical duplicates do not trigger this rule on their own. Existing ID and replay checks still apply.
+
 ## Live synthetic trial
 
 The optional [Codex adapter](../prompts/agent/codex.mts) uses the experimental app-server protocol. It requires a compatible authenticated Codex CLI, network access and writable Codex runtime storage. It creates a temporary task list and an empty client directory. It checks the isolated dynamic tools flag before asking a fixed question. No project task data is supplied. Calls may consume model usage. Do not include this trial in offline CI.

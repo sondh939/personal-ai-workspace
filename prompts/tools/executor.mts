@@ -1,5 +1,5 @@
 import { realpathSync } from 'node:fs'
-import { numberOf } from '../tasks.mts'
+import { DuplicateActiveTitle, numberOf } from '../tasks.mts'
 import { registry, type Permission } from './registry.mts'
 
 export type Call = { id: string; name: string; args: unknown }
@@ -23,7 +23,8 @@ export function executor(root: string, permissions: Permission[], entries = regi
         return { id, error: 'invalid_result' }
       }
       return { id, result }
-    } catch {
+    } catch (error) {
+      if (error instanceof DuplicateActiveTitle) return { id, error: 'duplicate_active_title' }
       return { id, error: 'task_unavailable' }
     }
   }

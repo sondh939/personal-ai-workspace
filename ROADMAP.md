@@ -88,6 +88,12 @@ The first demo asks for the status of T013 in an isolated fixture. Change only i
 
 Run `npm --prefix prompts test` with offline fixtures and `node prompts/cli.mts check` after each increment. Keep live tests separate from CI. Record simulated and live evidence separately. Disable the new route to roll back while preserving manual task commands and existing records.
 
+### Task title matching
+
+- **Level 1 implemented.** [Normalized active titles](docs/aiw-task-tools.md#active-title-matching-level-1) are checked during creation and rechecked before writing. Keep duplicate detection local to the existing tool call.
+- **Level 2 candidate — fuzzy matching.** Test spelling mistakes and small word changes on labeled Vietnamese and English pairs. Include distinct tasks with similar titles and recurring tasks. Measure false alerts and missed duplicates before choosing a threshold. Warn and ask for confirmation on near matches.
+- **Level 3 candidate — semantic matching.** If paraphrases still slip through Level 2, compare local embeddings with the same baseline. Measure precision, recall, latency and cost on synthetic pairs. Keep task text private and let the user decide whether to reuse a suggested match.
+
 ## Later, only with evidence
 
 - Try an external tool when a real workflow exposes a gap. Record auth, tool discovery and one result before adoption.

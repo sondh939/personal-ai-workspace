@@ -155,6 +155,7 @@ test('creation is preview only and separate reviewed apply rejects stale and rep
   assert.match(JSON.stringify(fresh.result), /T015 \| Review \| P2/)
   assert.equal(run(root, 'apply', fresh.result), 3)
   const saved = snapshot()
+  assert.deepEqual(await preview.execute(create), { id: create.id, error: 'duplicate_active_title' })
   assert.throws(() => run(root, 'apply', fresh.result))
   assert.equal(run(root, 'check'), 3)
   assert.deepEqual(snapshot(), saved)
@@ -167,4 +168,41 @@ test('Codex dynamic tool choices fail closed for unsupported modes', () => {
   assert.equal(choice('auto'), 'auto')
   assert.equal(choice('none'), 'none')
   for (const mode of ['required', 'named', 'get_task_status', '']) assert.throws(() => choice(mode), /Unsupported/)
+})
+
+test('create checks normalized active titles, regardless of priority, before proposing an ID', async t => {
+  const { root, backlog, completed, row, snapshot } = fixture(t)
+  const host = executor(root, ['preview'])
+  const request = (title: string) => host.execute({ id: 'dup', name: 'create_task', args: { title, priority: 'P1' } })
+  for (const state of ['open', 'doing', 'blocked']) {
+    writeFileSync(backlog, row.replace('Private', 'Học SQL').replace('open', state))
+    const before = snapshot()
+    for (const title of ['Học SQL', '  HỌC   sql  '.normalize('NFD')]) {
+      assert.deepEqual(await request(title), { id: 'dup', error: 'duplicate_active_title' })
+    }
+    assert.ok('result' in await request('Học SQL nâng cao'))
+    assert.deepEqual(snapshot(), before)
+  }
+  writeFileSync(backlog, '')
+  writeFileSync(completed, row.replace('[ ]', '[x]').replace('open', 'done') + ' | completed 2026-01-02')
+  assert.ok('result' in await request('Private'))
+})
+
+test('apply rejects stale title conflicts and duplicate titles in a single batch before writing', t => {
+  const { root, row, backlog, snapshot } = fixture(t)
+  const add = (id: string, title: string) => ({ before: null, after: row.replace('T013', id).replace('Private', title) })
+  const proposal = { status: 'ok', changes: [add('T014', 'Review')] }
+  assert.equal(run(root, 'preview', proposal), 2)
+  writeFileSync(backlog, row.replace('Private', 'REVIEW'))
+  const before = snapshot()
+  assert.throws(() => run(root, 'apply', proposal), /Duplicate active title/)
+  assert.throws(() => run(root, 'apply', { status: 'ok', changes: [add('T014', 'SQL'), add('T015', 'sql')] }), /Duplicate active title/)
+  assert.deepEqual(snapshot(), before)
+})
+
+test('a batch can complete an active task and create its next occurrence', t => {
+  const { root, row } = fixture(t)
+  const done = row.replace('[ ]', '[x]').replace('open', 'done') + ' | completed 2026-01-02'
+  const changes = [{ before: null, after: row.replace('T013', 'T014') }, { before: row, after: done }]
+  assert.equal(run(root, 'apply', { status: 'ok', changes }), 2)
 })

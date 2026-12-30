@@ -33,7 +33,7 @@ function validate(scope: string, data: unknown) {
     const { value, sources } = data[field]
     if ((value.trim() === 'unknown') !== (sources.length === 0)) throw new Error('Check evidence for ' + field)
     for (const source of sources) {
-      if (isAbsolute(source) || /[\\:\x00-\x1f]/.test(source) ||
+      if (isAbsolute(source) || /[\\:]/.test(source) || [...source].some(char => char.charCodeAt(0) < 32) ||
           source.split('/').some(part => !part || ['.', '..', '.git', '.ai'].includes(part))) {
         throw new Error('Expected relative project evidence')
       }

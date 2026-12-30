@@ -1,6 +1,6 @@
 import { Ajv } from 'ajv'
 import { taskSchema } from '../contract.mts'
-import { readTasks, run } from '../tasks.mts'
+import { DuplicateActiveTitle, readTasks, run, titleKey } from '../tasks.mts'
 import statusInput from './schemas/get_task_status.v1.json' with { type: 'json' }
 
 export type Permission = 'read' | 'preview'
@@ -41,13 +41,17 @@ const list: Tool = {
 }
 
 const create: Tool = {
-  name: 'create_task', description: 'Preview one new task for review. Never saves a task.',
+  name: 'create_task', description: 'Preview one new task for review. Never saves a task. On duplicate_active_title, report the match and stop retrying.',
   permission: 'preview', resultSchema: taskSchema(),
   inputSchema: object({ title: { type: 'string', minLength: 1, maxLength: 240, pattern: '^[^|\\x00-\\x1f]+$' },
     priority: { type: 'string', enum: ['P1', 'P2', 'P3'] } }),
   handle(root, { title, priority }) {
     let highest = 0
-    for (const task of readTasks(root).values()) highest = Math.max(highest, task.n)
+    const key = titleKey(String(title))
+    for (const task of readTasks(root).values()) {
+      if (!task.completed && titleKey(task.title) === key) throw new DuplicateActiveTitle()
+      highest = Math.max(highest, task.n)
+    }
     const id = 'T' + String(highest + 1).padStart(3, '0')
     const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date())
     const after = ['- [ ] ' + id, title, priority, 'open', 'created ' + date].join(' | ')

@@ -553,6 +553,7 @@ test('context handles legacy records, invalid metadata and unavailable evidence'
   writeFileSync(file, JSON.stringify({ ...record, hashes: {} }))
   assert.match(call(root, 'context' + local, 1), /Invalid source hashes/)
   const { hashes, ...legacy } = record
+  assert.deepEqual(Object.keys(hashes), ['README.md'])
   writeFileSync(file, JSON.stringify({ ...legacy, version: 1 }))
   assert.deepEqual(get().data.architecture, unknown)
   assert.equal(call(root, 'memory save project' + local, 0, data).changed, true)

@@ -96,6 +96,14 @@ function append(text: string, row: string) {
   return text + (text && !text.endsWith('\n') ? nl : '') + row + nl
 }
 
+export function titleKey(title: string) {
+  return title.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase()
+}
+
+export class DuplicateActiveTitle extends Error {
+  constructor() { super('Duplicate active title') }
+}
+
 export function prepare(files: Files, output: unknown) {
   check(matches(output), 'Invalid task response schema')
   check(output.status === 'ok', 'No actionable result')
@@ -104,6 +112,7 @@ export function prepare(files: Files, output: unknown) {
   for (const t of existing.values()) highest = Math.max(highest, t.n)
   const next = { ...files }
   const seen = new Set<string>()
+  const newPlainTitles = new Map<string, string>()
   for (const { before, after } of output.changes) {
     const task = parse(after, after.startsWith('- [x] '))
     const prior = existing.get(task.id)
@@ -111,6 +120,8 @@ export function prepare(files: Files, output: unknown) {
     seen.add(task.id)
     if (before === null) {
       check(!prior && task.n === ++highest && !task.completed, 'Expected next active ID')
+      // Only plain creations have the same shape as create_task proposals.
+      if (task.extra.length === 0) newPlainTitles.set(titleKey(task.title), task.id)
       next.backlog = append(next.backlog, after)
     } else {
       check(
@@ -140,7 +151,15 @@ export function prepare(files: Files, output: unknown) {
       next.backlog = lines.join(nl)
     }
   }
-  index(next)
+  const final = index(next)
+  // The final batch may complete an old task or add another with the same title.
+  if (newPlainTitles.size) {
+    for (const task of final.values()) {
+      if (task.completed) continue
+      const proposedId = newPlainTitles.get(titleKey(task.title))
+      if (proposedId && proposedId !== task.id) throw new DuplicateActiveTitle()
+    }
+  }
   return next
 }
 
