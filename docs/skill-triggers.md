@@ -32,6 +32,12 @@ Run `.venv/bin/python tests/skill_routes.py current.json --previous previous.jso
 | C2 | Retrieve saved project context and verify its sources. | project-context |
 | P1 | Tóm tắt kiến trúc source code trong repo này. | project-summary |
 | P2 | Which stack and build commands does this repository use? | project-summary |
+| PR1 | Đối chiếu cách repo chạy test với tài liệu chính thức của Node.js. | project-research |
+| PR2 | Investigate our test configuration against public documentation. | project-research |
+| IP1 | Từ bằng chứng đã kiểm tra, lập phương án triển khai và cách khôi phục. | implementation-planning |
+| IP2 | Turn this verified brief into a technical decision and rollout plan. | implementation-planning |
+| RP1 | Nghiên cứu thay đổi cho repo này rồi lập kế hoạch và tách task. | research-and-plan.md |
+| RP2 | Compare this repo with public guidance and preview a linked implementation plan. | research-and-plan.md |
 | R1 | Tìm hiểu RAG và dẫn nguồn công khai. | research-topic |
 | R2 | Investigate vector search using public sources. | research-topic |
 | S1 | Đo tần suất dùng skill tuần này. | skill-baseline |

@@ -16,6 +16,8 @@ BOUNDARIES = {
     "knowledge-management": ["memory-management", "research-topic"],
     "memory-management": ["knowledge-management", "one-time"],
     "learning-roadmap": ["research-topic", "task-management"],
+    "project-research": ["project-summary", "research-topic"],
+    "implementation-planning": ["project-research", "task-management"],
     "project-init": ["project-summary", "project-context"],
     "project-context": ["project-summary", "memory-management"],
     "project-summary": ["local repository", "running tests"],

@@ -37,7 +37,7 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 | 2. CLI foundation | T009–T012 | Repeat setup and init without duplicates. Verify doctor detects broken configuration and setup supports an empty client inventory. |
 | 3. Tool adapters | T013–T016 | Verify selected adapters without overwriting existing instructions. Test the manual fallback with no clients and check duplicate skills when multiple adapters are selected. |
 | 4. [Project context](docs/aiw-memory.md) | T017–T020 | Reload saved context in a fresh session. Check cross-client handoff only with two selected clients. Verify isolation, stale context detection and a clean Git tree in external mode. |
-| 5. Research and planning | T021–T024 | Produce a cited brief, decision, plan and linked tasks. Repeat without duplicates or source edits and verify a read-only preview. |
+| 5. [Research and planning](docs/aiw-planning.md) | T021–T024, T047–T048, T060–T065 | Produce a cited brief, decision, plan and linked tasks. Repeat without duplicates or source edits and verify a read-only preview. |
 | 6. AI analytics | T025–T028 | Apply migrations in an isolated PostgreSQL test database and reconcile fixture totals by tool, project and skill. Verify no writes with tracking off, unknown values for missing data and core operation offline. |
 | 7. Evaluation | T029–T032 | Evaluate three projects with one selected client when available. Document sample sizes, deferred checks and limitations. Separate synthetic and live observations. |
 | 8. Distribution | T033–T036 | Install from a local npm tarball in a clean environment, upgrade and uninstall without losing user data. External publication needs separate approval. |
@@ -73,7 +73,7 @@ The [local prompt checks](docs/prompt-engineering.md) cover task validation and 
 
 ### Task tool calling
 
-Planned 2026-12-30 under Phase 5, T023. Keep existing phase priorities and the [Codex proposal routes](docs/aiw-codex.md) unchanged. Track status in the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md).
+[Implementation and trial results](docs/aiw-task-tools.md) for Phase 5, T023, 2026-12-30. Keep existing phase priorities and the [Codex proposal routes](docs/aiw-codex.md) unchanged. Track status in the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md).
 
 The first demo asks for the status of T013 in an isolated fixture. Change only its status and repeat the question. The answer must follow the tool result in both runs. Verify that neither run changes the fixture.
 

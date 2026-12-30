@@ -25,6 +25,9 @@ Read only the relevant workflow and skills. Skill paths are `.agents/skills/<nam
 | Create, prioritize, reschedule, estimate, list or finish a task | `task-management` |
 | Implement or resume AI Engineering Workspace work | Follow the AIW checkpoints below and use `task-management` for task changes. |
 | Recall or save durable personal context | `memory-management` |
+| Investigate a project question using local and public evidence | `project-research` |
+| Turn verified findings into a technical decision or implementation plan | `implementation-planning` |
+| Research a project change and plan its implementation | [Research and plan](workflows/research-and-plan.md) |
 | Research a public topic with sources | `research-topic` |
 | Save, connect or find topic notes | `knowledge-management` |
 | Build a study plan or check learning progress | `learning-roadmap` |

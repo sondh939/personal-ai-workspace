@@ -2,6 +2,7 @@
 
 ## Unreleased — 2026-12-30
 
+- Project-research and implementation-planning 0.1.0 add [research and planning](docs/aiw-planning.md). Task-management 1.2.0 adds optional prerequisites and acceptance criteria to linked technical tasks. No migration required. Disable the opt-in tool demo and revert these skills, routes and validator additions to 87fa2d1 to roll back. Preserve existing tasks, plans and unrelated Phase 4 changes.
 - Daily-planning 0.2.0 reads the optional [AIW verification register](docs/aiw-verification.md) and surfaces relevant checks during planning. No migration or routing change. Restore 0.1.0 from d6b7a89 to disable reminders while preserving the register.
 
 - Project-init and project-context 0.1.0 add registration previews and [scoped memory](docs/aiw-memory.md). Existing registries need no migration. To roll back, revert these routes, skills and CLI changes together to the implementation at d6b7a89. Preserve user records and snapshots.

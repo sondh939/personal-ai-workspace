@@ -9,11 +9,13 @@ const help = `Usage: aiw <command>
   skills [--all]            List available skills or show all scanned directories
   setup [--tools ID,ID]     Create external config (manual by default)
   init [--preview] [--relocate ID]  Register this project or update its path
+  context [--storage external|repository]  Check saved project facts against sources
   memory get|preview|save project|personal|task [ID] [--storage external|repository]
   projects                  List registered projects
   status                    Show current project and configuration
   doctor                    Check local state, clients and prompt assets
   render task|evidence      Read one JSON input from stdin
+  tool-demo codex auto|none open|doing status|batch   Live synthetic trial
   run codex task|evidence   Send stdin to Codex and validate the proposal`
 
 function message(error: unknown) {
@@ -58,10 +60,18 @@ async function doctor(root: string) {
 async function main([command, ...args]: string[]) {
   if (!command || command === '--help' || command === 'help') return help
   const root = projectRoot(process.cwd())
+  if (command === 'tool-demo' && args.length === 4 && args[0] === 'codex') {
+    const { demo } = await import('./agent/codex.mts')
+    return demo(args[1], args[2], args[3])
+  }
   if (command === 'setup' && (!args.length || (args.length === 2 && args[0] === '--tools'))) {
     const clients = tools()
     const available = clients.filter(client => client.status === 'available').map(client => client.id)
     return { ...setup(root, args[1]?.split(',') ?? [], available), available, home: storage() }
+  }
+  if (command === 'context') {
+    const { context } = await import('./aiw/memory.mts')
+    return context(root, args)
   }
   if (command === 'memory') {
     const { memory } = await import('./aiw/memory.mts')

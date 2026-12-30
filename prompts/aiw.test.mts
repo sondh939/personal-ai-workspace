@@ -487,3 +487,80 @@ test('storage choice isolates projects and tasks and keeps personal memory exter
   assert.match(call(other, 'memory save project', 1, data), /Unsafe/)
   call(root, 'memory save task ../bad', 1, note)
 })
+
+test('fresh CLI sessions detect and refresh only A without external Git changes', t => {
+  const { root: a, base, call } = fixture(t)
+  const b = folder(join(base, 'other'))
+  const git = (cwd: string, ...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' })
+  const status = (cwd: string) => git(cwd, 'status', '--porcelain', '--untracked-files=all')
+  const unknown = { value: 'unknown', sources: [] }
+  const snapshot = (name: string) => ({
+    architecture: { value: name, sources: ['README.md'] },
+    conventions: unknown, tests: { value: 'node --test', sources: ['commands.txt'] }, unknowns: [],
+  })
+  call(a, 'setup')
+  function prepare(root: string, name: string) {
+    git(root, 'init', '-q')
+    writeFileSync(join(root, 'README.md'), name)
+    writeFileSync(join(root, 'commands.txt'), 'node --test')
+    git(root, 'add', '.')
+    git(root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false',
+      'commit', '-qm', 'baseline')
+    const { id } = call(root, 'init')
+    assert.equal(call(root, 'context').status, 'missing')
+    const { file } = call(root, 'memory save project', 0, snapshot(name))
+    const current = call(root, 'context')
+    assert.deepEqual(current, { projectId: id, mode: 'external', status: 'current',
+      data: snapshot(name), staleSources: [] })
+    assert.equal(status(root), '')
+    return { current, file, bytes: read(file) }
+  }
+  const first = prepare(a, 'A CLI')
+  const second = prepare(b, 'B CLI')
+  assert.notEqual(first.current.projectId, second.current.projectId)
+  writeFileSync(join(a, 'README.md'), 'A API')
+  const stale = call(a, 'context')
+  assert.deepEqual(stale, { ...first.current, status: 'stale', staleSources: ['README.md'],
+    data: { ...first.current.data, architecture: unknown } })
+  assert.equal(read(first.file), first.bytes)
+  const updated = snapshot(read(join(a, 'README.md')))
+  assert.equal(call(a, 'memory preview project', 0, updated).changed, true)
+  assert.equal(read(first.file), first.bytes)
+  call(a, 'memory save project', 0, updated)
+  assert.deepEqual(call(a, 'context'), { ...first.current, data: updated })
+  assert.deepEqual(call(b, 'context'), second.current)
+  assert.equal(read(second.file), second.bytes)
+  assert.equal(status(b), '')
+  assert.equal(status(a), ' M README.md\n')
+  writeFileSync(join(a, 'README.md'), 'A CLI')
+  assert.equal(status(a), '')
+})
+
+test('context handles legacy records, invalid metadata and unavailable evidence', t => {
+  const { root, call, base } = fixture(t)
+  const source = join(root, 'README.md')
+  const unknown = { value: 'unknown', sources: [] }
+  const data = { architecture: { value: 'CLI', sources: ['README.md'] },
+    conventions: unknown, tests: unknown, unknowns: [] }
+  call(root, 'setup')
+  call(root, 'init')
+  writeFileSync(source, 'CLI')
+  const local = ' --storage repository'
+  const { file, record } = call(root, 'memory save project' + local, 0, data)
+  assert.equal(call(root, 'context').status, 'missing')
+  const get = () => call(root, 'context' + local)
+  assert.equal(get().status, 'current')
+  writeFileSync(file, JSON.stringify({ ...record, hashes: {} }))
+  assert.match(call(root, 'context' + local, 1), /Invalid source hashes/)
+  const { hashes, ...legacy } = record
+  writeFileSync(file, JSON.stringify({ ...legacy, version: 1 }))
+  assert.deepEqual(get().data.architecture, unknown)
+  assert.equal(call(root, 'memory save project' + local, 0, data).changed, true)
+  assert.equal(get().status, 'current')
+  rmSync(source)
+  assert.equal(get().status, 'stale')
+  writeFileSync(join(base, 'outside'), 'CLI')
+  symlinkSync(join(base, 'outside'), source)
+  assert.deepEqual(get().data.architecture, unknown)
+  call(root, 'memory save project' + local, 1, data)
+})

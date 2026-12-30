@@ -3,7 +3,7 @@ name: task-management
 description: Create, list, reschedule, reprioritize, block, estimate or complete personal backlog tasks, including learning tasks. Use for task status, adding work, changing a task priority or marking a task complete. Use daily-planning to choose today's focus and learning-roadmap to design a study plan.
 metadata:
   owner: workspace-maintainer
-  version: "1.1.0"
+  version: "1.2.0"
   status: active
 ---
 
@@ -22,6 +22,12 @@ Read the task template and relevant task records. For mutations use the local No
 3. In either language, use scheduled for a planned work date (e.g. "tomorrow") and due for a deadline (e.g. "by tomorrow"). If no date was given, leave it unscheduled. Add or update just the matching row in `tasks/backlog.md`. For a query, return matching rows without editing.
 4. On explicit completion move the row to `tasks/completed.md`, using the reported completion date or today. An already completed ID stays unchanged on a repeat. If present in today's focus, annotate its reference as finished. For rescheduled or blocked focus items update the plan reference accordingly.
 5. If the same ID occurs in both files, compare the records and flag any conflict before mutation. Verify each affected ID occurs once across the two lists, with consistent state, checkbox and dates. Return ID, outcome and changed paths.
+
+## Technical tasks
+
+For a requested breakdown, link each row to the reviewed plan section with plan, add measurable acceptance and list prerequisite IDs in depends when needed. Verify each target and dependency before writing. Keep parent for hierarchy. Reuse exact plan links and IDs when resuming the [combined workflow](../../../workflows/research-and-plan.md). Its plan helper calls the same task validator for the full preview and each authorized addition. Preserve existing optional fields during unrelated edits.
+
+Treat tool proposals as previews. Apply only the exact reviewed change on explicit user authorization outside the model loop. Reject stale IDs and replay.
 
 ## Validation and recovery
 

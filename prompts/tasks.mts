@@ -3,7 +3,7 @@ import { projectPaths } from './core/paths.mts'
 import { matches, requireValid as check, validDate, render, taskSchema } from './contract.mts'
 
 const idPattern = /^T\d{3,}$/
-function numberOf(id: string) {
+export function numberOf(id: string) {
   const n = Number(id.slice(1))
   check(
     idPattern.test(id) && Number.isSafeInteger(n) && n > 0 && id === 'T' + String(n).padStart(3, '0'),
@@ -30,7 +30,7 @@ function parse(line: string, completed: boolean) {
   for (const field of extra) {
     const key = field.split(' ')[0]
     if (
-      !['created', 'scheduled', 'due', 'completed', 'estimate', 'parent', 'goal', 'plan'].includes(key)
+      !['created', 'scheduled', 'due', 'completed', 'estimate', 'parent', 'goal', 'plan', 'depends', 'acceptance'].includes(key)
     )
       continue
     const value = field.slice(key.length + 1)
@@ -46,8 +46,14 @@ function parse(line: string, completed: boolean) {
   }
   check(completed === meta.has('completed'), 'Completion date mismatch')
   if (completed) check(meta.get('completed')! >= created.slice(8), 'Completion before creation')
+  const depends = meta.get('depends')?.split(',') ?? []
+  depends.forEach(numberOf)
+  check(new Set(depends).size === depends.length, 'Duplicate dependency')
+  if (depends.length || meta.has('acceptance')) {
+    check(meta.has('plan') && meta.has('acceptance'), 'Expected plan and acceptance')
+  }
   const notes = extra.filter((v) => !meta.has(v.split(' ')[0]))
-  return { line, id, n, created, title, extra, notes, parent: meta.get('parent'), completed }
+  return { line, id, n, state, depends, created, title, extra, notes, parent: meta.get('parent'), completed }
 }
 
 type Files = { backlog: string; completed: string }
@@ -70,6 +76,18 @@ function index(files: Files) {
       parent = tasks.get(parent)!.parent
     }
   }
+  const visited = new Set<string>()
+  const visiting = new Set<string>()
+  function visit(id: string) {
+    if (visited.has(id)) return
+    const task = tasks.get(id)
+    check(task && !visiting.has(id), 'Missing or cyclic dependency')
+    visiting.add(id)
+    task.depends.forEach(visit)
+    visiting.delete(id)
+    visited.add(id)
+  }
+  for (const id of tasks.keys()) visit(id)
   return tasks
 }
 
@@ -141,7 +159,7 @@ export async function callTask(
   return output
 }
 
-export function run(root: string, operation: string, output?: unknown) {
+function load(root: string) {
   const project = projectPaths(root)
   const directory = project('tasks')
   const path = (key: keyof Files) => project('tasks', key + '.md')
@@ -161,6 +179,15 @@ export function run(root: string, operation: string, output?: unknown) {
     backlog: snapshot.backlog ?? '# Backlog\n\n',
     completed: snapshot.completed ?? '# Completed tasks\n\n',
   }
+  return { directory, path, read, snapshot, original }
+}
+
+export function readTasks(root: string) {
+  return index(load(root).original)
+}
+
+export function run(root: string, operation: string, output?: unknown) {
+  const { directory, path, read, snapshot, original } = load(root)
   if (operation === 'check') return index(original).size
   check(operation === 'preview' || operation === 'apply', 'Expected check, preview or apply')
   const next = prepare(original, output)

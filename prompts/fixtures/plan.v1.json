@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "status": "ok",
+  "slug": "runner-check",
+  "date": "2026-12-30",
+  "firstId": "T001",
+  "local": {
+    "path": "package.json",
+    "line": 3,
+    "excerpt": "node --test",
+    "finding": "The package declares node --test. Execution is unverified."
+  },
+  "public": {
+    "url": "https://nodejs.org/api/cli.html#--test",
+    "finding": "Node documents --test as the command-line test runner."
+  },
+  "scope": "Document a repeatable test invocation for this package.",
+  "options": ["Document the existing script", "Introduce a separate runner"],
+  "selected": 1,
+  "reason": "Use the declared command and avoid an additional dependency.",
+  "impact": "Only the contributor guide is in scope.",
+  "tests": "Run the documented command in a disposable checkout and record its exit code.",
+  "rollback": "Remove the guide change if the command cannot be reproduced.",
+  "steps": [
+    {"title": "Verify the declared command", "acceptance": "Exit code and Node version recorded", "depends": []},
+    {"title": "Document the command", "acceptance": "A fresh checkout reproduces the recorded result", "depends": [1]}
+  ]
+}
