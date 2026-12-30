@@ -4,7 +4,7 @@ Open this folder in Codex and describe what you want to do in English or Vietnam
 
 For validated task changes and local prompt evaluations, use Node.js 22.18+ and run `npm --prefix prompts ci --ignore-scripts --no-audit --no-fund` once from the project root. Check the lists with `node prompts/cli.mts check`. See the [prompt checklist and examples](docs/prompt-engineering.md).
 
-For the [AIW CLI](docs/aiw-phase-2.md), run `node prompts/aiw.mts --help`. Setup defaults to manual mode with external state and tracking off.
+For the [AIW CLI](docs/aiw-phase-2.md), run `node prompts/aiw.mts --help`. Setup defaults to manual mode with external state and tracking off. Try the [manual walkthrough](docs/aiw-manual.md#run-by-hand) without an AI client.
 
 ## First five minutes
 

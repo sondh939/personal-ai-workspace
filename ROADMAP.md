@@ -48,6 +48,12 @@ PostgreSQL stores opt-in analytics in a dedicated AIW schema. Keep connection se
 
 2026-12-28 — [Phase 2 completed](docs/aiw-phase-2.md). Verified the linked CLI outside the checkout, repeat setup and init, empty discovery, project identity, prompt assets and doctor failures. T012 now checks VS Code extensions, bundled Codex and macOS applications. Verified Codex selection and doctor with an empty PATH. Phase 3 starts with adapter selection after a fresh scan.
 
+2026-12-29 — [T013 Codex adapter](docs/aiw-codex.md) verified with a local simulated response and real Codex CLI. Phase 3 remains open for T014–T016.
+
+2026-12-29 — [T045 manual trial](docs/aiw-manual.md) passed with no available clients. The sample task was created once. T016 remains open.
+
+2026-12-29 — Phase 3 checks passed for the single selected trial adapter. [T013](docs/aiw-codex.md) used a real CLI and a simulated response. [T016](docs/aiw-manual.md#run-by-hand) passed the documented shell walkthrough and offline tests. No persistent selection was created. T014 is deferred because Claude Code was available but unselected. T015 is deferred because only a desktop installation was detected. Neither Copilot CLI nor the VS Code extension was tested. Recheck skill resolution and file preservation when a second adapter is selected.
+
 ### Prompt engineering acceptance criteria
 
 On 2026-12-28 the owner prioritized T055–T059 ahead of the remaining phases. These subtasks count toward their linked parents. Retain the phase order for all other work and apply the checks below alongside the original exit checks. Use the [backlog](tasks/backlog.md) and [completed records](tasks/completed.md) for status.

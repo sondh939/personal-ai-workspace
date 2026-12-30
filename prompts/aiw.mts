@@ -12,7 +12,8 @@ const help = `Usage: aiw <command>
   projects                  List registered projects
   status                    Show current project and configuration
   doctor                    Check local state, clients and prompt assets
-  render task|evidence      Read one JSON input from stdin`
+  render task|evidence      Read one JSON input from stdin
+  run codex task|evidence   Send stdin to Codex and validate the proposal`
 
 function message(error: unknown) {
   if (error instanceof SyntaxError) return 'Invalid JSON'
@@ -64,6 +65,13 @@ async function main([command, ...args]: string[]) {
   if (command === 'init' && (!args.length || (args.length === 2 && args[0] === '--relocate' && args[1]))) {
     config(root)
     return init(root, args[1])
+  }
+  if (command === 'run' && args.length === 2 && args[0] === 'codex' && ['task', 'evidence'].includes(args[1])) {
+    const { codex } = await import('./aiw/codex.mts')
+    config(root)
+    const project = status(root)
+    if (!('id' in project) || project.status !== 'registered') throw new Error('Run aiw init for this project')
+    return codex.invoke(project, args[1], JSON.parse(readFileSync(0, 'utf8')))
   }
   if (command === 'render' && args.length === 1 && ['task', 'evidence'].includes(args[0])) {
     const { render, renderEvidence } = await import('./contract.mts')

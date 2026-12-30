@@ -69,6 +69,7 @@ export function render(input: unknown) {
 }
 
 export const taskSchema = (): object => JSON.parse(schema)
+export const evidenceResponseSchema = (): object => JSON.parse(evidenceSchema)
 
 export function renderEvidence(context: string, request: string) {
   requireValid(

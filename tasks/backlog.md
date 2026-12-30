@@ -2,10 +2,8 @@
 
 ## AI Engineering Workspace
 
-- [ ] T013 | AIW 3 — Nếu Codex khả dụng và được chọn, tích hợp adapter và kiểm tra xung đột với AGENTS.md cùng skill có sẵn. Nếu chưa, tạm hoãn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T014 | AIW 3 — Nếu Claude Code khả dụng và được chọn, tích hợp adapter và kiểm tra gọi skill trực tiếp và tự động. Nếu chưa, tạm hoãn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T015 | AIW 3 — Tích hợp Copilot cho client khả dụng được chọn, kiểm tra riêng CLI hoặc Copilot trong VS Code và ghi rõ client chưa thử. Tạm hoãn nếu không có client phù hợp | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
-- [ ] T016 | AIW 3 — Hỗ trợ dùng Markdown và script thủ công kể cả khi thiếu công cụ AI. Chỉ kiểm thử trùng skill giữa các adapter khi có ít nhất hai adapter được chọn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
+- [ ] T014 | AIW 3 — Nếu Claude Code khả dụng và được chọn, tích hợp adapter và kiểm tra gọi skill trực tiếp và tự động. Nếu chưa, tạm hoãn | P2 | blocked | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | Claude Code khả dụng nhưng chưa được chọn
+- [ ] T015 | AIW 3 — Tích hợp Copilot cho client khả dụng được chọn, kiểm tra riêng CLI hoặc Copilot trong VS Code và ghi rõ client chưa thử. Tạm hoãn nếu không có client phù hợp | P2 | blocked | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace | Chưa phát hiện Copilot CLI hoặc extension VS Code
 - [ ] T017 | AIW 4 — Tạo skill project-init để đăng ký bằng prompt qua CLI và hỗ trợ xem trước không ghi dữ liệu | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T018 | AIW 4 — Tạo skill project-context để lưu kiến trúc, quy ước, lệnh test, nguồn bằng chứng và điểm chưa rõ | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T019 | AIW 4 — Tách bộ nhớ cá nhân, project và task, hỗ trợ lưu ngoài repo hoặc trong .ai theo lựa chọn | P2 | open | created 2026-12-26 | plan ROADMAP.md#ai-engineering-workspace
@@ -29,7 +27,6 @@
 
 ### Implementation subtasks
 
-- [ ] T045 | AIW 3 — Chạy hướng dẫn Markdown và script trên mẫu không có client, kiểm tra kết quả mà không cài thêm công cụ | P2 | open | created 2026-12-26 | parent T016 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T046 | AIW 4 — Đổi một file nguồn ở mẫu A, mở lại phiên và xác nhận context A được cập nhật, B giữ nguyên và chế độ external không tạo thay đổi Git ngoài dự kiến | P2 | open | created 2026-12-26 | parent T020 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T047 | AIW 5 — Chạy preview và đối chiếu cây file trước sau, kiểm tra truy vấn nghiên cứu không chứa dữ liệu riêng của mẫu | P2 | open | created 2026-12-26 | parent T024 | plan ROADMAP.md#ai-engineering-workspace
 - [ ] T048 | AIW 5 — Mô phỏng ngắt sau khi tạo plan và một task, chạy lại từ bản ghi tiếp tục, kiểm tra không trùng ID hoặc tài liệu và không sửa source | P2 | open | created 2026-12-26 | parent T024 | plan ROADMAP.md#ai-engineering-workspace
